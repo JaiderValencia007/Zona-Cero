@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>ZonaCero</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #12261E; }
+    /* Mensaje de arranque: «Cargando…» o, si algo falla, qué fue lo que falló (útil sin consola, p. ej. en el teléfono). */
+    #estado { position: fixed; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; text-align: center;
+      padding: 24px; box-sizing: border-box; color: #fff; font: bold 24px 'Trebuchet MS', Arial, sans-serif; pointer-events: none; }
+    #estado.error { pointer-events: auto; color: #ffb4b4; font-size: 20px; }
+    #estado small { display: block; margin-top: 12px; font: 16px monospace; color: #fff; word-break: break-all; }
+    /* En el teléfono el juego se juega en horizontal: en vertical se pide girarlo. */
+    #girar { display: none; position: fixed; inset: 0; z-index: 10; background: #12261E; color: #fff;
+      font: bold 26px 'Trebuchet MS', Arial, sans-serif; text-align: center; align-items: center; justify-content: center; }
+    #girar span { display: block; font-size: 72px; margin-bottom: 16px; }
+    @media (orientation: portrait) and (max-width: 900px) { #girar { display: flex; } }
+  </style>
+  <script>
+    // Si algo no carga, se escribe en pantalla. El juego borra este mensaje cuando arranca (src/main.js).
+    function mostrarError(titulo, detalle) {
+      var estado = document.getElementById('estado');
+      if (!estado) return;
+      estado.className = 'error';
+      estado.innerHTML = '<div>' + titulo + '<small>' + (detalle || '') + '</small></div>';
+    }
+    window.addEventListener('error', function (e) {
+      if (e.target && e.target !== window && e.target.src) {
+        mostrarError('No se pudo cargar un archivo del juego.', e.target.src);
+      } else if (e.message) {
+        mostrarError('El juego tuvo un error al iniciar.', e.message + ' (' + (e.filename || '') + ':' + (e.lineno || '') + ')');
+      }
+    }, true);
+    window.addEventListener('unhandledrejection', function (e) {
+      mostrarError('El juego tuvo un error al iniciar.', String(e.reason));
+    });
+  </script>
+  <script src="js/phaser.min.js"></script>
+</head>
+<body>
+  <div id="estado">Cargando ZonaCero…</div>
+  <div id="juego"></div>
+  <div id="girar"><div><span>&#8635;</span>Gira tu teléfono<br>para jugar ZonaCero</div></div>
+  <script>
+    if (typeof Phaser === 'undefined') {
+      mostrarError('No se pudo cargar Phaser.', 'js/phaser.min.js no devolvió JavaScript. Si usas un túnel, revisa que el puerto sea público.');
+    }
+  </script>
+  <script type="module" src="src/main.js"
+    onerror="mostrarError('No se pudieron cargar los módulos del juego.', 'src/main.js o uno de los archivos que importa no devolvió JavaScript. Si usas un túnel, revisa que el puerto sea público.')"></script>
+</body>
+</html>
