@@ -2,10 +2,19 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
   <title>ZonaCero</title>
+  <!-- Ícono y datos para instalarlo como app en pantalla completa (D-043) -->
+  <link rel="icon" type="image/png" href="assets/imagenes/icono/favicon.png">
+  <link rel="apple-touch-icon" href="assets/imagenes/icono/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#12261E">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="ZonaCero">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <style>
-    html, body { margin: 0; height: 100%; background: #12261E; }
+    html, body { margin: 0; height: 100%; height: 100dvh; overflow: hidden; background: #12261E; }
     /* Mensaje de arranque: «Cargando…» o, si algo falla, qué fue lo que falló (útil sin consola, p. ej. en el teléfono). */
     #estado { position: fixed; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; text-align: center;
       padding: 24px; box-sizing: border-box; color: #fff; font: bold 24px 'Trebuchet MS', Arial, sans-serif; pointer-events: none; }

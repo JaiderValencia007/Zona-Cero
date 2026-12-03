@@ -81,5 +81,27 @@ export default class Puerta extends Phaser.GameObjects.Image {
     } else {
       this.setVisible(true);
     }
+    this.indicarSalida();
+  }
+
+  // Letrero «SALIDA» con una flecha que rebota y apunta a la puerta, para saber por dónde se pasa al siguiente nivel.
+  // La puerta de la casa está arriba (la flecha apunta hacia arriba); las rejas están abajo (apunta hacia abajo).
+  indicarSalida() {
+    const haciaArriba = !this.reja;
+    const sentido = haciaArriba ? -1 : 1;
+    const yFlecha = haciaArriba ? this.y + 40 : this.y - 80;      // punta de la flecha, junto a la puerta
+    const flecha = this.scene.add.graphics();
+    flecha.fillStyle(CONTORNO);
+    flecha.fillTriangle(-30, -4 * sentido, 30, -4 * sentido, 0, 34 * sentido);
+    flecha.fillRect(-13, Math.min(0, -30 * sentido), 26, 30);
+    flecha.fillStyle(0xffd23f);
+    flecha.fillTriangle(-22, 0, 22, 0, 0, 26 * sentido);
+    flecha.fillRect(-9, Math.min(0, -26 * sentido), 18, 26);   // el palo de la flecha, del lado contrario a la punta
+    const letrero = this.scene.add.text(0, -(50 * sentido), 'SALIDA', {
+      fontFamily: 'Trebuchet MS, Arial, sans-serif', fontSize: '26px', fontStyle: 'bold',
+      color: '#ffd23f', stroke: '#1b2433', strokeThickness: 6,
+    }).setOrigin(0.5);
+    this.indicador = this.scene.add.container(this.x, yFlecha, [flecha, letrero]).setDepth(8500);
+    this.scene.tweens.add({ targets: this.indicador, y: yFlecha + 12 * sentido, duration: 450, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
   }
 }

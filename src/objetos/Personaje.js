@@ -3,8 +3,8 @@
 // La misión y el «!» amarillo se agregan en la iteración 3 (D-012, pendiente de aprobación).
 import DibujoPixel, { CONTORNO } from './DibujoPixel.js';
 
-// Las imágenes de los personajes están al doble de tamaño (más nítidas): se muestran a la mitad.
-export const ESCALA_PERSONAJE = 0.5;
+// Las imágenes de los personajes están al doble de tamaño (más nítidas): se muestran al 60 %.
+export const ESCALA_PERSONAJE = 0.6;
 
 // Cuadros de reposo (1 quieto, 2-4 respira, 5 parpadea, 6-8 gesto) en el orden en que se repiten: unos 6 segundos.
 const SECUENCIA_REPOSO = [1, 2, 3, 2, 1, 2, 3, 2, 1, 2, 3, 2, 5, 1, 2, 3, 2, 1, 2, 3, 2, 6, 7, 8];

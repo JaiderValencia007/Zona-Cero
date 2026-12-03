@@ -70,6 +70,8 @@ export default class NivelCasa extends NivelBase {
     this.events.on('puertaAbierta', () => {
       if (this.mision.aceptada && !this.mision.cumplida) return;
       this.personaje.decir('¡Aprendiste a separar! Sal por la puerta: Don Ramiro necesita ayuda en el parque.');
+      // El globo queda justo debajo de la puerta: se quita a los 6 s para que se vea la flecha de salida.
+      this.time.delayedCall(6000, () => this.personaje.decir(null));
     });
   }
 }

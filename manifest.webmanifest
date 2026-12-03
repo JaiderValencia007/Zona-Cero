@@ -1,0 +1,18 @@
+{
+  "name": "ZonaCero",
+  "short_name": "ZonaCero",
+  "description": "Aprende a separar la basura jugando: cero basura en nuestra zona.",
+  "lang": "es",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "landscape",
+  "background_color": "#12261E",
+  "theme_color": "#12261E",
+  "icons": [
+    { "src": "assets/imagenes/icono/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/imagenes/icono/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/imagenes/icono/icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -12,7 +12,7 @@ const VELOCIDAD = 200;
 const ANCHO_PIES = 30;
 const ALTO_PIES = 18;
 const MS_POR_CUADRO = 30;        // cuánto dura cada cuadro de la caminata (20 cuadros = un ciclo de 0,6 s)
-const ALTO_EN_PANTALLA = 84;     // alto de Claudio en pantalla
+const ALTO_EN_PANTALLA = 102;    // alto de Claudio en pantalla
 const ALTO_DEL_DIBUJO = 170;     // alto de los dibujos de Claudio (igual en cada dirección)
 // Cuántos cuadros de caminata hay por dirección (a la izquierda se refleja el de la derecha).
 export const CUADROS = { frente: 20, espalda: 20, lado: 20 };
