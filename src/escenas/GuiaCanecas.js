@@ -41,7 +41,7 @@ export default class GuiaCanecas extends Phaser.Scene {
   }
 
   dibujarColumna(caneca, x) {
-    new IconoCaneca(this, 0, 0, caneca.tipo).setPosition(x, 330).setScale(2.4);
+    new IconoCaneca(this, x, 332, caneca.tipo, 108);
     this.add.text(x, 356, caneca.nombre, { fontFamily: FUENTE, fontSize: '30px', fontStyle: 'bold', color: CAFE }).setOrigin(0.5);
     this.add.text(x, 408, caneca.que, { fontFamily: FUENTE, fontSize: '23px', fontStyle: 'bold', color: '#285a9e', align: 'center', wordWrap: { width: 260 } }).setOrigin(0.5, 0);
     this.add.text(x, 484, caneca.ejemplos, { fontFamily: FUENTE, fontSize: '22px', color: CAFE, align: 'center', wordWrap: { width: 260 } }).setOrigin(0.5, 0);

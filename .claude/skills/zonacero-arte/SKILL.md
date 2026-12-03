@@ -19,6 +19,7 @@ Esto aplica también a elementos dibujados por código (rectángulos, textos, bo
 ## Archivos de esta skill
 - `catalogo.md`: hojas y sprites existentes, rasgos canónicos de personajes y convenciones de nombre.
 - `plantillas-prompt.md`: bloque de estilo y plantillas de prompt para generar nuevas hojas.
+- `pendientes-angela.md`: el arte que falta (estanque, puestos de mercado y mejores residuos) con sus prompts ya escritos.
 - `referencias/`: imágenes de ejemplo de cómo debe verse el juego (casa, parque, universidad, ciudad, Claudio y la Abuela, y los fondos, la interfaz y el mapa descritos abajo). Faltan por añadir `secundarios-ramiro-profesora-lider`, `canecas-residuos-basicos` y `posconsumo-residuos-especiales`.
 
 ## Referencias de pantallas y fondos (`referencias/`)
@@ -49,7 +50,8 @@ Notas:
 - Código de color de canecas (Resolución 2184 de 2019): blanca = aprovechables, negra = no aprovechables, verde = orgánicos, gris metálico con rótulo amarillo-negro = posconsumo (peligrosos).
 
 ## Cómo usarla en el código (Phaser)
-- Carga los sprites con `pixelArt: true` en la configuración de `src/main.js` para que no se suavicen al escalar.
+- La configuración de `src/main.js` usa `pixelArt: false` (suavizado, D-030): al escalar la pantalla los dibujos no se ven en bloques. Los personajes se guardan al **doble** de tamaño, con las 4 vistas (`<nombre>-frente`, `-espalda`, `-izq` y `-der`), bordes suaves, y se muestran a escala 0.5 (`ESCALA_PERSONAJE` en `Personaje.js`).
+- Antes de recortar las laterales de un personaje nuevo, comprueba hacia dónde mira cada una (las hojas de Angela no siguen el mismo orden para todos): la cara queda hacia el lado al que mira.
 - Las hojas son de referencia; en el juego se usan **recortes individuales** en `assets/imagenes/` con nombre `<hoja>-sprites/<objeto>-<estado>.png`.
 - Los nombres de los residuos y canecas deben coincidir con `TipoResiduo` y `CatalogoResiduos`; si el catálogo de arte usa otros nombres, confírmalo con el usuario.
 

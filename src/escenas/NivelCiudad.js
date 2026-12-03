@@ -1,16 +1,14 @@
-// NivelCiudad: nivel 4. Calle y plaza de mercado del barrio: el escenario con más residuos.
-// La líder ofrece la misión de limpiar la plaza. Las 3 canecas y el punto posconsumo; 16 residuos (4 peligrosos); 2 minutos.
-import NivelBase from './NivelBase.js';
+// NivelCiudad: nivel 4. La plaza del barrio sobre el fondo de Angela: el escenario con más residuos.
+// La líder ofrece la misión de limpiar la plaza de mercado. Las 3 canecas y el punto posconsumo; 16 residuos
+// (4 peligrosos); 2 minutos. La salida es la reja entre los dos pilares de abajo.
+import NivelBase, { ANCHO_MUEBLE } from './NivelBase.js';
 import Puerta from '../objetos/Puerta.js';
 import Personaje from '../objetos/Personaje.js';
 import { TipoResiduo } from '../datos/TipoResiduo.js';
 
-const TAM_BALDOSA = 64;
-const ARRIBA = 48;
-const PARED_ARRIBA = 190;
-const FILA_CALLE = 3;           // la calle cruza la plaza de lado a lado
-const ANCHO_LADRILLO = 140;
-const ALTO_LADRILLO = 56;
+const PARED_ARRIBA = 165;
+const X_SALIDA = 639;        // centro del hueco entre los pilares del fondo
+const ANCHO_SALIDA = 138;
 
 export default class NivelCiudad extends NivelBase {
   constructor() {
@@ -18,82 +16,64 @@ export default class NivelCiudad extends NivelBase {
   }
 
   crearEscenario() {
-    this.dibujarSuelo();
-    this.dibujarFachadas();
-    this.dibujarBordes(0x3a3f4a);
-    this.agregarMuros(PARED_ARRIBA, 640, 110);
+    this.agregarFondo('fondoCiudad');
+    this.agregarMurosConSalidaAbajo(PARED_ARRIBA, X_SALIDA, ANCHO_SALIDA);
 
-    this.puerta = new Puerta(this, 640, PARED_ARRIBA + 4, { cerrada: 'arco-cerrado', abierta: 'arco-abierto', ancho: 110, candado: true });
+    // Lo que ya está dibujado en el fondo y estorba a Claudio: los lados con jardineras y bancas, las esquinas
+    // curvas de la plaza, los faroles y los pilares de la salida.
+    this.agregarObstaculo(0, 165, 128, 555);
+    this.agregarObstaculo(1152, 165, 128, 555);
+    this.agregarObstaculo(0, 545, 205, 175);
+    this.agregarObstaculo(1075, 545, 205, 175);
+    this.agregarObstaculo(140, 270, 28, 40);
+    this.agregarObstaculo(1115, 270, 28, 40);
+    this.agregarObstaculo(140, 470, 28, 43);
+    this.agregarObstaculo(1115, 470, 28, 43);
+    this.agregarObstaculo(521, 628, 49, 92);
+    this.agregarObstaculo(708, 628, 50, 92);
+
+    this.puerta = new Puerta(this, X_SALIDA, 720, { reja: true, ancho: ANCHO_SALIDA });
     this.obstaculos.push(this.puerta.bloqueo);
 
     // Los puestos de la plaza: los dos de la izquierda empiezan sucios y quedan limpios con la misión de la líder.
     this.puestos = [
-      this.agregarMueble('puesto-sucio-1', 250, 290, 130, 40),
-      this.agregarMueble('puesto-sucio-2', 440, 290, 120, 40),
+      this.agregarMueble('puesto-sucio-1', 330, 300, 140, 40),
+      this.agregarMueble('puesto-sucio-2', 470, 300, 130, 40),
     ];
-    this.agregarMueble('puesto-limpio-1', 840, 290, 120, 40);
-    this.agregarMueble('puesto-limpio-2', 1030, 290, 110, 40);
-    this.agregarMueble('farola', 90, 300, 18, 16);
-    this.agregarMueble('farola', 1190, 300, 18, 16);
+    this.agregarMueble('puesto-limpio-1', 810, 300, 130, 40);
+    this.agregarMueble('puesto-limpio-2', 950, 300, 120, 40);
 
-    this.personaje = new Personaje(this, 640, 300, 'lider-frente', 'Líder del barrio');
-    this.agregarObstaculo(625, 284, 30, 16);
-  }
-
-  // Ciclo anidado: la plaza es una cuadrícula de adoquines y una fila de asfalto (la calle) con su línea amarilla.
-  dibujarSuelo() {
-    const filas = Math.ceil((720 - PARED_ARRIBA) / TAM_BALDOSA);
-    const columnas = Math.ceil(1280 / TAM_BALDOSA);
-    for (let fila = 0; fila < filas; fila++) {
-      for (let columna = 0; columna < columnas; columna++) {
-        const x = columna * TAM_BALDOSA + TAM_BALDOSA / 2;
-        const y = PARED_ARRIBA + fila * TAM_BALDOSA + TAM_BALDOSA / 2;
-        const esCalle = fila === FILA_CALLE;
-        const baldosa = this.add.image(x, y, esCalle ? 'asfalto' : 'adoquin').setDisplaySize(TAM_BALDOSA, TAM_BALDOSA).setDepth(0);
-        if (esCalle) baldosa.setAngle(90); // la línea amarilla corre a lo largo de la calle
-      }
-    }
-  }
-
-  // Fachadas de ladrillo arriba, con el arco de salida en el centro.
-  dibujarFachadas() {
-    const filas = Math.ceil((PARED_ARRIBA - ARRIBA) / ALTO_LADRILLO);
-    const columnas = Math.ceil(1280 / ANCHO_LADRILLO);
-    for (let fila = 0; fila < filas; fila++) {
-      for (let columna = 0; columna < columnas; columna++) {
-        this.add.image(columna * ANCHO_LADRILLO, ARRIBA + fila * ALTO_LADRILLO, 'muro-ladrillo').setOrigin(0).setDepth(1);
-      }
-    }
-    this.add.rectangle(640, PARED_ARRIBA + 6, 1280, 12, 0x1b2433).setDepth(2);
+    this.personaje = new Personaje(this, 640, 330, 'lider', 'Líder del barrio');
+    this.agregarObstaculo(625, 314, 30, 16);
   }
 
   crearCanecas() {
-    this.agregarCaneca(TipoResiduo.BLANCA, 350, 596);
-    this.agregarCaneca(TipoResiduo.NEGRA, 460, 596);
-    this.agregarCaneca(TipoResiduo.VERDE, 570, 596);
-    this.agregarCaneca(TipoResiduo.POSCONSUMO, 810, 596);
+    this.agregarCaneca(TipoResiduo.BLANCA, 260, 590);
+    this.agregarCaneca(TipoResiduo.NEGRA, 345, 590);
+    this.agregarCaneca(TipoResiduo.VERDE, 430, 590);
+    this.agregarCaneca(TipoResiduo.POSCONSUMO, 800, 590);
   }
 
   // Los 4 primeros son los peligrosos (pila, medicamentos, celular y bombillo), como en el catálogo.
   posicionesResiduos() {
-    return [[160, 240], [1180, 240], [560, 240], [740, 240],
-      [200, 450], [340, 480], [500, 480], [660, 500],
-      [700, 460], [860, 520], [1000, 450], [1150, 520],
-      [110, 420], [920, 220], [1180, 400], [860, 380]];
+    return [[560, 230], [700, 230], [230, 420], [1050, 420],
+      [330, 430], [470, 450], [600, 420], [700, 430],
+      [820, 370], [930, 380], [390, 470], [560, 520],
+      [880, 500], [700, 540], [1000, 520], [250, 500]];
   }
 
   // En los puestos sucios de la plaza.
   posicionesMision() {
-    return [[200, 345], [300, 345], [400, 345], [500, 345]];
+    return [[210, 350], [290, 350], [370, 350], [450, 350]];
   }
 
   posicionInicial() {
-    return [640, 540];
+    return [639, 540];
   }
 
   alCumplirMision() {
-    this.puestos[0].setTexture('puesto-limpio-1');
-    this.puestos[1].setTexture('puesto-limpio-2');
+    this.cambiarImagen(this.puestos[0], 'puesto-limpio-1', ANCHO_MUEBLE);
+    this.cambiarImagen(this.puestos[1], 'puesto-limpio-2', ANCHO_MUEBLE);
     this.personaje.decir(this.datosMision.cumplida);
   }
 

@@ -5,6 +5,7 @@ const arreglo = (valor) => new Array(NIVELES_TOTALES).fill(valor);
 
 export const Partida = {
   nombre: '',
+  debug: false,       // modo debug del menú: abre todos los niveles del mapa (no se borra al reiniciar el progreso)
   nivelActual: 1,
   puntosPorNivel: arreglo(0),
   aciertosPorNivel: arreglo(0),

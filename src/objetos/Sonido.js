@@ -13,20 +13,11 @@ const SONIDOS = {
 const VOLUMEN = 0.12;
 
 let contexto = null;
-let silenciado = false;
 
 export default class Sonido {
-  static silenciar(valor) {
-    silenciado = valor;
-  }
-
-  static estaSilenciado() {
-    return silenciado;
-  }
-
   // Toca la lista de notas [frecuencia en Hz, duración en segundos], una detrás de otra.
   static tocar(nombre) {
-    if (silenciado || !SONIDOS[nombre]) return;
+    if (!SONIDOS[nombre]) return;
     try {
       contexto = contexto || new (window.AudioContext || window.webkitAudioContext)();
       if (contexto.state === 'suspended') contexto.resume();

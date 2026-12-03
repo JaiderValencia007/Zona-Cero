@@ -34,14 +34,14 @@ const FINALES = [
     minimo: 6,
     titulo: 'Guardián de ZonaCero',
     frase: 'Separaste bien y ayudaste en cada rincón. Tu barrio es un ejemplo para toda Cali.',
-    fondo: 'fondoVictoria',
+    fondo: 'fondoAmanecer',
     color: '#2e8b3a',
   },
   {
     minimo: 4,
     titulo: 'Un barrio que cambió',
     frase: 'Tus decisiones dejaron huella: el barrio está mucho más limpio, aunque todavía queda algo por mejorar.',
-    fondo: 'fondoVictoria',
+    fondo: 'fondoAmanecer',
     color: '#2e8b3a',
   },
   {

@@ -3,7 +3,9 @@
 // Los residuos de misión empiezan escondidos y aparecen cuando el jugador acepta la misión.
 import { PIXEL } from './DibujoPixel.js';
 
-// Formas provisionales de 8x8 píxeles de arte; cada letra es un color de PALETA y '.' es transparente.
+// Dibujos por código de 8x8 píxeles de arte; cada letra es un color de PALETA y '.' es transparente.
+// Todos los residuos usan ya los sprites de Angela (Precarga.js). Estos dibujos quedan solo como respaldo
+// si un sprite no carga.
 const FORMAS = {
   botella: ['...kk...', '...cc...', '..kbbk..', '.kbwbbk.', '.kbwbbk.', '.kggggk.', '.kbbbbk.', '..kkkk..'],
   periodico: ['kkkkkkkk', 'kppppppk', 'kpttttpk', 'kppppppk', 'kptpttpk', 'kppppppk', 'kpttttpk', 'kkkkkkkk'],

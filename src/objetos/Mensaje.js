@@ -5,7 +5,7 @@ const DURACION = 3500;
 export default class Mensaje {
   constructor(escena) {
     this.escena = escena;
-    this.texto = escena.add.text(640, 92, '', {
+    this.texto = escena.add.text(640, 108, '', {
       fontFamily: 'Trebuchet MS, Arial, sans-serif', fontSize: '24px', fontStyle: 'bold',
       color: '#ffffff', align: 'center', padding: { x: 18, y: 10 }, wordWrap: { width: 760 },
     }).setOrigin(0.5, 0).setDepth(10000).setVisible(false);

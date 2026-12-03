@@ -29,9 +29,9 @@ export default class MapaNiveles extends Phaser.Scene {
     this.input.keyboard?.on('keydown-ESC', () => this.scene.start('MenuPrincipal'));
   }
 
-  // Un nivel se desbloquea al superar el anterior (tener al menos 1 estrella en él).
+  // Un nivel se desbloquea al superar el anterior (tener al menos 1 estrella en él). Con el modo debug están todos abiertos.
   estaDesbloqueado(indice) {
-    return indice === 0 || Partida.estrellasPorNivel[indice - 1] > 0;
+    return Partida.debug || indice === 0 || Partida.estrellasPorNivel[indice - 1] > 0;
   }
 
   crearBarraSuperior() {
@@ -43,6 +43,7 @@ export default class MapaNiveles extends Phaser.Scene {
     this.add.rectangle(640, 28, 1280, 56, 0x1b2433, 0.85);
     this.add.text(24, 28, `Jugador: ${Partida.nombre}`, estilo).setOrigin(0, 0.5);
     this.add.text(640, 28, 'Mapa de niveles', { ...estilo, fontSize: '30px', color: '#7ed957' }).setOrigin(0.5);
+    if (Partida.debug) this.add.text(640, 76, 'MODO DEBUG: todos los niveles abiertos', { ...estilo, color: '#1b2433', backgroundColor: '#ffd23f', padding: { x: 10, y: 2 } }).setOrigin(0.5);
     const total = NIVELES.length * ESTRELLAS_POR_NIVEL;
     this.add.text(1256, 28, `★ ${estrellas} / ${total}    Puntos: ${Partida.puntosTotales()}`, estilo).setOrigin(1, 0.5);
   }
@@ -107,7 +108,7 @@ export default class MapaNiveles extends Phaser.Scene {
     for (let i = 0; i < nivel.canecas.length; i++) {
       const tipo = nivel.canecas[i];
       const x = inicioX + i * separacion;
-      this.canecas.add(new IconoCaneca(this, 0, 0, tipo).setPosition(x, 614).setScale(1.25));
+      this.canecas.add(new IconoCaneca(this, x, 614, tipo, 52));
       if (tipo === nivel.canecaNueva) {
         this.canecas.add(this.add.text(x, 550, '¡NUEVA!', {
           fontFamily: FUENTE, fontSize: '22px', fontStyle: 'bold', color: '#ffffff', backgroundColor: '#c8323a', padding: { x: 6, y: 1 },

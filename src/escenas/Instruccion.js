@@ -40,7 +40,7 @@ export default class Instruccion extends Phaser.Scene {
   dibujarEjemplos(ejemplos) {
     for (let i = 0; i < ejemplos.length; i++) {
       const y = 330 + i * 86;
-      new IconoCaneca(this, 0, 0, ejemplos[i].tipo).setPosition(230, y + 58).setScale(1.5);
+      new IconoCaneca(this, 230, y + 60, ejemplos[i].tipo, 64);
       this.add.text(300, y + 6, ejemplos[i].texto, {
         fontFamily: FUENTE, fontSize: '26px', color: CAFE, wordWrap: { width: 640 },
       });

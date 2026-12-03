@@ -1,28 +1,49 @@
 // Personaje: personaje del nivel con su nombre encima, un «!» amarillo cuando ofrece misión y un globo de diálogo.
+// Está siempre de frente y se anima por cuadros: respira, parpadea y hace un gesto de vez en cuando.
+// La misión y el «!» amarillo se agregan en la iteración 3 (D-012, pendiente de aprobación).
 import DibujoPixel, { CONTORNO } from './DibujoPixel.js';
+
+// Las imágenes de los personajes están al doble de tamaño (más nítidas): se muestran a la mitad.
+export const ESCALA_PERSONAJE = 0.5;
+
+// Cuadros de reposo (1 quieto, 2-4 respira, 5 parpadea, 6-8 gesto) en el orden en que se repiten: unos 6 segundos.
+const SECUENCIA_REPOSO = [1, 2, 3, 2, 1, 2, 3, 2, 1, 2, 3, 2, 5, 1, 2, 3, 2, 1, 2, 3, 2, 6, 7, 8];
+const MS_POR_TIC = 120;               // el reposo cambia de cuadro cada 2 tics
 
 const ANCHO_GLOBO = 320;
 const FUENTE = 'Trebuchet MS, Arial, sans-serif';
 
 export default class Personaje extends Phaser.GameObjects.Image {
-  constructor(escena, x, y, clave, nombre) {
-    super(escena, x, y, clave);
+  // base: nombre de las imágenes del personaje («abuela» usa abuela-idle-1 a 8; abuela-habla-1 a 4 es para el retrato del diálogo).
+  constructor(escena, x, y, base, nombre) {
+    super(escena, x, y, `${base}-idle-1`);
+    this.base = base;
     this.nombre = nombre;
+    this.tic = Math.floor(x) % SECUENCIA_REPOSO.length;   // cada personaje empieza en un punto distinto
     this.dialogo = [];
     this.mision = null;
-    this.setOrigin(0.5, 1).setDepth(y);
+    this.setOrigin(0.5, 1).setScale(ESCALA_PERSONAJE).setDepth(y);
     escena.add.existing(this);
 
-    escena.add.text(x, y - this.height - 16, nombre, {
+    this.sombra = escena.add.ellipse(x, y - 3, 40, 14, 0x000000, 0.28).setDepth(y - 1);
+    const alto = this.displayHeight;
+    escena.add.text(x, y - alto - 16, nombre, {
       fontFamily: FUENTE, fontSize: '22px', fontStyle: 'bold',
       color: '#ffffff', backgroundColor: '#1b2433', padding: { x: 8, y: 2 },
     }).setOrigin(0.5).setDepth(y + 1);
-    this.globo = escena.add.container(x + 34, y - this.height - 8).setDepth(9000);
+    this.globo = escena.add.container(x + 34, y - alto - 8).setDepth(9000);
 
-    this.marca = escena.add.text(x, y - this.height - 52, '!', {
+    this.marca = escena.add.text(x, y - alto - 52, '!', {
       fontFamily: FUENTE, fontSize: '40px', fontStyle: 'bold', color: '#ffd23f', stroke: '#1b2433', strokeThickness: 7,
     }).setOrigin(0.5).setDepth(y + 2).setVisible(false);
     escena.tweens.add({ targets: this.marca, y: this.marca.y - 8, duration: 450, yoyo: true, repeat: -1 });
+    escena.time.addEvent({ delay: MS_POR_TIC, loop: true, callback: () => this.animar() });
+  }
+
+  // Pasa al siguiente cuadro de la secuencia de reposo. Los cuadros de hablar solo se usan en el diálogo (Dialogo.js).
+  animar() {
+    this.tic++;
+    this.setTexture(`${this.base}-idle-${SECUENCIA_REPOSO[Math.floor(this.tic / 2) % SECUENCIA_REPOSO.length]}`);
   }
 
   // El «!» amarillo avisa que este personaje tiene una misión disponible.
@@ -44,6 +65,6 @@ export default class Personaje extends Phaser.GameObjects.Image {
     fondo.fillStyle(CONTORNO);
     fondo.fillRect(18, alto - 4, 12, 10);   // colita del globo hacia el personaje
     this.globo.add([fondo, escrito]);
-    this.globo.y = this.y - this.height - alto - 32; // el globo queda encima del nombre
+    this.globo.y = this.y - this.displayHeight - alto - 32; // el globo queda encima del nombre
   }
 }

@@ -49,7 +49,7 @@ export default class ComoJugar extends Phaser.Scene {
       for (let t = 0; t < teclas.length; t++) x += this.dibujarTecla(x, y, teclas[t]) + 8;
       this.add.text(x + 14, y, texto, { fontFamily: FUENTE, fontSize: '24px', color: CAFE, wordWrap: { width: 260 } }).setOrigin(0, 0.5);
     }
-    this.add.text(190, 520, 'En el teléfono: usa los botones\nde la pantalla (cruceta, Recoger,\nDepositar y Pausa).', {
+    this.add.text(190, 520, 'En el teléfono: usa los botones\nde la pantalla (joystick, Recoger,\nDepositar y Pausa).', {
       fontFamily: FUENTE, fontSize: '22px', color: '#5a3a1e', lineSpacing: 4,
     });
   }

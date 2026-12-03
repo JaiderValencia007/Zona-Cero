@@ -11,6 +11,8 @@ import { Controles } from '../datos/Controles.js';
 import { Partida } from '../datos/Partida.js';
 import { NIVELES } from '../datos/Niveles.js';
 import { CatalogoResiduos } from '../datos/CatalogoResiduos.js';
+
+export const ANCHO_MUEBLE = 150;   // ancho en pantalla de los puestos y demás muebles dibujados
 import { TipoResiduo, DESTINO_TIPO } from '../datos/TipoResiduo.js';
 
 const DISTANCIA_RECOGER = 40;   // del diseño: distancia(Claudio, residuo) < 40
@@ -126,13 +128,31 @@ export default class NivelBase extends Phaser.Scene {
   // Objeto con su imagen apoyada en (x, yBase) y un obstáculo solo en su base.
   agregarMueble(clave, x, yBase, anchoBase, altoBase) {
     const imagen = this.add.image(x, yBase, clave).setOrigin(0.5, 1).setDepth(yBase);
+    imagen.setDisplaySize(ANCHO_MUEBLE, ANCHO_MUEBLE * imagen.height / imagen.width);
     this.agregarObstaculo(x - anchoBase / 2, yBase - altoBase, anchoBase, altoBase);
     return imagen;
   }
 
-  // Objeto de adorno: se ve pero no estorba.
-  agregarAdorno(clave, x, yBase) {
-    return this.add.image(x, yBase, clave).setOrigin(0.5, 1).setDepth(yBase);
+  // Cambia el dibujo de una imagen (limpio/sucio) manteniendo su ancho en pantalla, aunque los PNG midan distinto.
+  cambiarImagen(imagen, clave, ancho) {
+    imagen.setTexture(clave);
+    imagen.setDisplaySize(ancho, ancho * imagen.height / imagen.width);
+  }
+
+  // Fondo completo del nivel (arte de Angela): ocupa todo el lienzo de 1280 x 720.
+  agregarFondo(clave) {
+    return this.add.image(0, 0, clave).setOrigin(0).setDisplaySize(1280, 720).setDepth(0);
+  }
+
+  // Muros cuando la salida está abajo: pared de arriba completa, lados y un hueco en el borde de abajo.
+  agregarMurosConSalidaAbajo(yPared, xHueco, anchoHueco) {
+    const izquierda = xHueco - anchoHueco / 2;
+    const derecha = xHueco + anchoHueco / 2;
+    this.agregarObstaculo(0, 48, 1280, yPared - 48);
+    this.agregarObstaculo(0, 48, 16, 672);
+    this.agregarObstaculo(1264, 48, 16, 672);
+    this.agregarObstaculo(0, 704, izquierda, 16);
+    this.agregarObstaculo(derecha, 704, 1280 - derecha, 16);
   }
 
   // Pared de arriba con un hueco para la puerta, y bordes en los otros tres lados.
@@ -146,18 +166,9 @@ export default class NivelBase extends Phaser.Scene {
     this.agregarObstaculo(0, 704, 1280, 16);
   }
 
-  // Marco de color en los lados y abajo (setos, paredes laterales, etc.).
-  dibujarBordes(color) {
-    const g = this.add.graphics().setDepth(9);
-    g.fillStyle(color);
-    g.fillRect(0, 48, 16, 672);
-    g.fillRect(1264, 48, 16, 672);
-    g.fillRect(0, 704, 1280, 16);
-  }
-
   agregarCaneca(tipo, x, yBase) {
     this.canecasDelNivel.push(new Caneca(this, tipo, x, yBase));
-    this.agregarObstaculo(x - 30, yBase - 34, 60, 34);
+    this.agregarObstaculo(x - 36, yBase - 36, 72, 36);
   }
 
   // --- Ciclo del juego: Phaser llama update() unas 60 veces por segundo ---
@@ -247,6 +258,7 @@ export default class NivelBase extends Phaser.Scene {
 
     const residuo = this.residuoEnMano;
     const correcto = residuo.tipo === caneca.tipo;
+    caneca.abrir();
     if (correcto) this.registrarAcierto(residuo);
     else this.registrarError(residuo, caneca);
 

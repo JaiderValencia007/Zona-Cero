@@ -2,6 +2,7 @@
 import Boton from '../objetos/Boton.js';
 import GrupoBotones from '../objetos/GrupoBotones.js';
 import Panel from '../objetos/Panel.js';
+import { Partida } from '../datos/Partida.js';
 
 // Cada opción: texto, color del botón y escena a la que lleva (null = Salir).
 const OPCIONES = [
@@ -24,6 +25,7 @@ export default class MenuPrincipal extends Phaser.Scene {
     this.dibujarLogo();
     new Panel(this, 640, 440, 420, 460);
     this.crearBotones();
+    this.crearBotonDebug();
     this.mostrarAyuda();
   }
 
@@ -47,6 +49,16 @@ export default class MenuPrincipal extends Phaser.Scene {
       botones.push(new Boton(this, 640, 262 + i * 64, texto, accion, { color }));
     }
     new GrupoBotones(this, botones);
+  }
+
+  // Modo debug: con él activado, el mapa muestra todos los niveles abiertos para probarlos sin pasar los anteriores.
+  crearBotonDebug() {
+    const texto = () => `Modo debug: ${Partida.debug ? 'SÍ' : 'NO'}`;
+    const boton = new Boton(this, 1110, 670, texto(), () => {
+      Partida.debug = !Partida.debug;
+      boton.etiqueta.setText(texto());
+    }, { color: 'amarillo', ancho: 300, alto: 48 });
+    boton.etiqueta.setFontSize(24);
   }
 
   // La barra de ayuda de teclas solo se muestra en el PC.

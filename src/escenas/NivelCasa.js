@@ -1,14 +1,13 @@
-// NivelCasa: nivel 1 (tutorial). La sala y la cocina de la casa de Claudio; la abuela explica paso a paso
-// y ofrece la misión de ordenar la cocina. Canecas blanca y negra, 4 residuos, sin límite de tiempo.
+// NivelCasa: nivel 1 (tutorial). La cocina y la sala de la casa de Claudio, sobre el fondo de Angela;
+// la abuela explica paso a paso y ofrece la misión de ordenar la cocina. Canecas blanca y negra, 4 residuos,
+// sin límite de tiempo. La puerta del fondo trae el candado dibujado; al abrirse aparece encima la puerta abierta.
 import NivelBase from './NivelBase.js';
 import Puerta from '../objetos/Puerta.js';
 import Personaje from '../objetos/Personaje.js';
 import { TipoResiduo } from '../datos/TipoResiduo.js';
 
-const TAM_BALDOSA = 64;
-const PISO_ARRIBA = 170;        // donde termina la pared y empieza el piso
-const COLUMNA_COCINA = 13;      // desde esta columna el piso es de tablero (cocina)
-const BORDE = 16;               // grosor de las paredes de los lados y de abajo
+const PARED_ARRIBA = 165;   // donde termina la pared de ladrillo en el fondo
+const X_PUERTA = 655;
 
 export default class NivelCasa extends NivelBase {
   constructor() {
@@ -16,82 +15,56 @@ export default class NivelCasa extends NivelBase {
   }
 
   crearEscenario() {
-    this.dibujarPiso();
-    this.dibujarParedes();
-    this.add.image(330, 330, 'alfombra').setDepth(1);
-    this.agregarMueble('tv', 330, 205, 80, 30);
-    this.agregarMueble('sofa', 330, 520, 140, 40);
-    this.agregarMueble('mesa', 1010, 560, 130, 70);
+    this.agregarFondo('fondoCasa');
+    this.agregarMuros(PARED_ARRIBA, X_PUERTA, 90);
 
-    this.puerta = new Puerta(this, 960, PISO_ARRIBA, { fondoAbierto: true });
+    // Lo que ya está dibujado en el fondo y estorba a Claudio.
+    this.agregarObstaculo(100, 160, 330, 95);   // estufa y mesón de la cocina
+    this.agregarObstaculo(78, 420, 126, 110);   // mesa con sillas
+    this.agregarObstaculo(476, 285, 56, 40);    // matera del centro
+    this.agregarObstaculo(972, 240, 50, 38);    // matera de la derecha
+    this.agregarObstaculo(1045, 290, 190, 92);  // sofá
+    this.agregarObstaculo(1092, 440, 92, 88);   // televisor
+    this.agregarObstaculo(1212, 520, 50, 42);   // matera de abajo
+
+    this.puerta = new Puerta(this, X_PUERTA, 172, { abierta: 'puerta-casa-abierta', ancho: 90 });
     this.obstaculos.push(this.puerta.bloqueo);
 
-    this.personaje = new Personaje(this, 600, 420, 'abuela-frente', 'Abuela');
-    this.agregarObstaculo(585, 404, 30, 16);
-  }
-
-  // Ciclo anidado: el piso es una cuadrícula de filas x columnas de baldosas.
-  dibujarPiso() {
-    const filas = Math.ceil((720 - PISO_ARRIBA) / TAM_BALDOSA);
-    const columnas = Math.ceil(1280 / TAM_BALDOSA);
-    for (let fila = 0; fila < filas; fila++) {
-      for (let columna = 0; columna < columnas; columna++) {
-        const clave = columna >= COLUMNA_COCINA ? 'piso-tablero' : 'piso-madera';
-        this.add.image(columna * TAM_BALDOSA, PISO_ARRIBA + fila * TAM_BALDOSA, clave)
-          .setOrigin(0).setDisplaySize(TAM_BALDOSA, TAM_BALDOSA).setDepth(0);
-      }
-    }
-  }
-
-  // Pared de arriba con papel de rayas y zócalo de madera; paredes delgadas a los lados y abajo.
-  dibujarParedes() {
-    const g = this.add.graphics().setDepth(1);
-    g.fillStyle(0xe8d9b5);
-    g.fillRect(0, 48, 1280, PISO_ARRIBA - 48);
-    g.fillStyle(0xdccb9f);
-    for (let x = 0; x < 1280; x += 32) g.fillRect(x, 48, 12, PISO_ARRIBA - 58);
-    g.fillStyle(0x7a4a26);
-    g.fillRect(0, PISO_ARRIBA - 12, 1280, 12);
-    g.fillStyle(0x4a2c16);
-    g.fillRect(0, 48, BORDE, 720 - 48);
-    g.fillRect(1280 - BORDE, 48, BORDE, 720 - 48);
-    g.fillRect(0, 720 - BORDE, 1280, BORDE);
-    this.agregarMuros(PISO_ARRIBA, 960, 90);
+    this.personaje = new Personaje(this, 560, 400, 'abuela', 'Abuela');
+    this.agregarObstaculo(545, 384, 30, 16);
   }
 
   crearCanecas() {
-    this.agregarCaneca(TipoResiduo.BLANCA, 1110, 330);
-    this.agregarCaneca(TipoResiduo.NEGRA, 1200, 330);
+    this.agregarCaneca(TipoResiduo.BLANCA, 880, 440);
+    this.agregarCaneca(TipoResiduo.NEGRA, 970, 440);
   }
 
   posicionesResiduos() {
-    return [[560, 610], [760, 600], [900, 420], [150, 330]];
+    return [[350, 330], [790, 300], [740, 480], [1000, 610]];
   }
 
-  // La cocina: dos residuos más cerca de la mesa.
+  // La cocina: dos residuos más.
   posicionesMision() {
-    return [[870, 520], [1150, 470]];
+    return [[250, 340], [420, 540]];
   }
 
   posicionInicial() {
-    return [640, 560];
+    return [700, 560];
   }
 
   // Tutorial paso a paso: la abuela dice una instrucción a la vez, según lo que haga el jugador.
   alEmpezar() {
-    const tactil = this.sys.game.device.input.touch;
-    const tecla = (pc, telefono) => (tactil ? telefono : pc);
-    this.personaje.decir(`Mijo, esto no va todo junto. Acércate a un residuo y ${tecla('pulsa E', 'toca Recoger')} para recogerlo.`);
+    this.personaje.decir(`Mijo, esto no va todo junto. Acércate a un residuo y ${this.tecla('pulsa E', 'toca Recoger')} para recogerlo.`);
 
     this.events.on('recogido', () => {
       if (this.mision.aceptada) return;
-      this.personaje.decir(`Blanca: limpio y seco. Negra: sucio o no aprovechable. Llévalo a su caneca y ${tecla('pulsa ESPACIO', 'toca Depositar')}.`);
+      this.personaje.decir(`Blanca: limpio y seco. Negra: sucio o no aprovechable. Llévalo a su caneca y ${this.tecla('pulsa ESPACIO', 'toca Depositar')}.`);
     });
     this.events.on('depositado', (correcto) => {
       if (this.puerta.abierta || this.mision.aceptada) return;
       const faltan = this.objetivoDelNivel - this.aciertos;
       this.personaje.decir(correcto
-        ? `¡Muy bien, mijo! Te faltan ${faltan}. Si quieres ayudarme más, habla conmigo con ${tecla('E', 'Recoger')}.`
+        ? `¡Muy bien, mijo! Te faltan ${faltan}. Si quieres ayudarme más, habla conmigo con ${this.tecla('E', 'Recoger')}.`
         : 'Casi. Lee por qué y vuelve a intentarlo: aquí equivocarse no quita vidas.');
     });
     this.events.on('puertaAbierta', () => {

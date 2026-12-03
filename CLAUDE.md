@@ -12,7 +12,7 @@ Juego web 2D top-down (JavaScript + Phaser, copia local en `js/phaser.min.js` v4
 
 ## Estado actual (diciembre de 2026)
 **El juego está completo y se puede jugar de principio a fin:** menú, nombre, mapa, instrucción educativa, 4 niveles con misiones y diálogos, pausa, fin de nivel, victoria, derrota, puntajes, cómo jugar, guía de canecas y créditos. Funciona con teclado y con botones táctiles (iteraciones 0 a 4 hechas).
-**Pendiente:** el arte final (hojas de residuos y canecas, personajes secundarios y logo; hoy son provisionales, D-027), la aprobación del equipo de D-012 y D-022 a D-027, y la iteración 5: pruebas en teléfonos reales y con niños, manual, video y pitch.
+**Arte:** ya usa los recursos de Angela (D-029). Ya integró estanque, puestos, los 5 residuos que faltaban y la caminata de Claudio (D-032). Victoria usa el amanecer de Angela (D-033); la caminata de lado y el nuevo aspecto de Ramiro, la profesora y la líder vienen de una hoja generada con IA (D-034). **Pendiente con Angela:** el logo (D-027), la aprobación del equipo de D-012 y D-022 a D-027, y la iteración 5: pruebas en teléfonos reales y con niños, manual, video y pitch.
 **Cómo se probó:** con Chrome, un guion que juega cada nivel completo (clasifica todo, acepta la misión, abre la puerta y sale) y capturas de cada pantalla, también en modo táctil.
 
 ## 1. Qué es
@@ -34,6 +34,9 @@ Juego web 2D top-down (JavaScript + Phaser, copia local en `js/phaser.min.js` v4
 |---|---|
 | D-020 | Juego web con Phaser 3 (PC con teclado, teléfono con botones). Falta avisar al docente |
 | D-021 | Phaser va dentro del repo (`js/phaser.min.js`, v4.2.1), no por CDN |
+| D-030 | Personajes más suaves (sin `pixelArt`, al doble de tamaño), con 4 vistas, caminar animado y NPC que miran a Claudio |
+| D-029 | Se usa el arte de Angela: fondos de los 4 niveles, personajes secundarios, canecas y residuos (aceptada) |
+| D-032 | Se integran estanque, puestos, 5 residuos y caminata de Claudio de Angela (aceptada) |
 | D-022 a D-028 | Propuestas: distancia para depositar 80 px, arte provisional de las hojas de referencia, tutorial paso a paso con la abuela, reglas de misiones y pistas, nivel 4 con los 4 peligrosos, elementos provisionales, finales según las decisiones |
 | D-009/D-015 | ODS 12, solo meta 12.5 |
 | D-010 | 4 niveles; el 1 es tutorial sin tiempo, los demás duran 2 min |
@@ -68,7 +71,7 @@ Antes de cada nivel hay una **instrucción educativa** de lo nuevo. Los niveles 
 ## 6. Controles y mecánicas
 | Acción | PC | Teléfono |
 |---|---|---|
-| Moverse | Flechas | Cruceta (abajo izquierda) |
+| Moverse | Flechas | Joystick (abajo izquierda, D-042) |
 | Recoger / hablar | E | Botón Recoger (abajo derecha) |
 | Depositar | ESPACIO | Botón Depositar |
 | Pausar | P | Botón pausa (arriba derecha) |
@@ -151,7 +154,7 @@ Usar `Phaser.Math.Distance.Between()` dentro de un ciclo propio (para poder expl
 0. Preparación (estructura, escenas y clases vacías, publicación de prueba) · 1. Núcleo jugable del nivel 1 (controles, movimiento, recoger/depositar, HUD, puerta) · 2. Navegación (menús, nombre, mapa, instrucción, fin de nivel, pausa) · 3. Niveles 2-4 (tiempo, vidas, verde, limpio/sucio, posconsumo, personajes, diálogos, misiones) · 4. Cierre (victoria, derrota, estrellas, aprendizaje, puntajes, créditos, arte y sonido finales) · 5. Pruebas y entrega.
 
 ## 14. Pruebas clave (matriz E11, resumen)
-Nombre "Ana" acepta; vacío o 13 caracteres se rechaza, 12 se acepta · acierto +10 y explicación · error nivel 2: −1 vida, −5 pts, residuo vuelve · error en nivel 1 no castiga · puntos nunca negativos · E con mano llena y ESPACIO sin residuo solo avisan · pila en la negra (nivel 4) −1 vida · 0 vidas o 0:00 → derrota · objetivo cumplido abre la puerta · misión Ramiro con 2 vidas → 3, con 3 se queda en 3 · pausa detiene el tiempo · 85 % exacto → Guardián · en PC no hay botones táctiles; en teléfono vertical hay aviso · multitoque (cruceta + Depositar).
+Nombre "Ana" acepta; vacío o 13 caracteres se rechaza, 12 se acepta · acierto +10 y explicación · error nivel 2: −1 vida, −5 pts, residuo vuelve · error en nivel 1 no castiga · puntos nunca negativos · E con mano llena y ESPACIO sin residuo solo avisan · pila en la negra (nivel 4) −1 vida · 0 vidas o 0:00 → derrota · objetivo cumplido abre la puerta · misión Ramiro con 2 vidas → 3, con 3 se queda en 3 · pausa detiene el tiempo · 85 % exacto → Guardián · en PC no hay botones táctiles; en teléfono vertical hay aviso · multitoque (joystick + Depositar).
 
 ## 15. Pendientes de aprobación del equipo
 Aviso al docente de D-020 · misiones y menús (D-012) · mejoras de Evaluar (instrucciones con imágenes, letra ≥22 px, tutorial paso a paso) · catálogo de residuos y casos ⚠ · fecha de entrega/pitch · sprites desde cero o desde los mocks · puntajes solo en `localStorage`.

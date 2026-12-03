@@ -26,7 +26,9 @@ const configuracion = {
   width: 1280,
   height: 720,
   backgroundColor: '#12261E',
-  pixelArt: true,                          // sprites nítidos al escalar (skill zonacero-arte)
+  pixelArt: false,                         // suaviza al escalar (D-030): los personajes se ven menos pixelados
+  antialias: true,
+  roundPixels: false,
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
   physics: { default: 'arcade', arcade: { debug: false } },
   dom: { createContainer: true },          // para el campo del nombre
