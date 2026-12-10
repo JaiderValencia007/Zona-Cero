@@ -5,7 +5,6 @@ const arreglo = (valor) => new Array(NIVELES_TOTALES).fill(valor);
 
 export const Partida = {
   nombre: '',
-  debug: false,       // modo debug del menú: abre todos los niveles del mapa (no se borra al reiniciar el progreso)
   nivelActual: 1,
   puntosPorNivel: arreglo(0),
   aciertosPorNivel: arreglo(0),
@@ -42,13 +41,25 @@ export const Partida = {
 
   sumar(lista) {
     let total = 0;
-    for (let i = 0; i < lista.length; i++) total += Number(lista[i]);
+    for (let i = 0; i < lista.length; i++) {
+      total += Number(lista[i]);
+    }
     return total;
   },
 
-  puntosTotales() { return this.sumar(this.puntosPorNivel); },
-  estrellasTotales() { return this.sumar(this.estrellasPorNivel); },
-  aciertosTotales() { return this.sumar(this.aciertosPorNivel); },
-  erroresTotales() { return this.sumar(this.erroresPorNivel); },
-  misionesTotales() { return this.sumar(this.misionesCumplidas); },
+  puntosTotales() {
+    return this.sumar(this.puntosPorNivel);
+  },
+  estrellasTotales() {
+    return this.sumar(this.estrellasPorNivel);
+  },
+  aciertosTotales() {
+    return this.sumar(this.aciertosPorNivel);
+  },
+  erroresTotales() {
+    return this.sumar(this.erroresPorNivel);
+  },
+  misionesTotales() {
+    return this.sumar(this.misionesCumplidas);
+  },
 };

@@ -29,12 +29,45 @@ const configuracion = {
   pixelArt: false,                         // suaviza al escalar (D-030): los personajes se ven menos pixelados
   antialias: true,
   roundPixels: false,
-  scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
-  physics: { default: 'arcade', arcade: { debug: false } },
-  dom: { createContainer: true },          // para el campo del nombre
-  input: { activePointers: 3 },            // multitoque en el teléfono
+  scale: {
+    mode: Phaser.Scale.FIT,
+    autoCenter: Phaser.Scale.CENTER_BOTH,
+  },
+  physics: {
+    default: 'arcade',
+    arcade: {
+      debug: false,
+    },
+  },
+  // para el campo del nombre
+  dom: {
+    createContainer: true,
+  },
+  // multitoque en el teléfono
+  input: {
+    activePointers: 3,
+  },
   scene: [
-    Precarga, MenuPrincipal, NombreJugador, MapaNiveles, Instruccion, NivelCasa, NivelParque, NivelUniversidad, NivelCiudad, Hud, ControlesTactiles, Dialogo, MenuPausa, FinNivel, Victoria, Derrota, ComoJugar, GuiaCanecas, Puntajes, Creditos,
+    Precarga,
+    MenuPrincipal,
+    NombreJugador,
+    MapaNiveles,
+    Instruccion,
+    NivelCasa,
+    NivelParque,
+    NivelUniversidad,
+    NivelCiudad,
+    Hud,
+    ControlesTactiles,
+    Dialogo,
+    MenuPausa,
+    FinNivel,
+    Victoria,
+    Derrota,
+    ComoJugar,
+    GuiaCanecas,
+    Puntajes,
+    Creditos,
   ],
 };
 

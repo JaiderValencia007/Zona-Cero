@@ -229,3 +229,25 @@ Formato: ID · fecha · estado (Propuesta / Aceptada / Reemplazada) · decisión
 **Decisión:** (1) Al abrirse la puerta aparece un letrero «SALIDA» con una flecha amarilla que rebota y apunta a la puerta (hacia arriba en la casa, hacia abajo en las rejas de los niveles 2 a 4). En la casa, el globo de la abuela se quita a los 6 s para no tapar la flecha. (2) Los personajes pasan de 85 a 102 px de alto (`ESCALA_PERSONAJE` 0.6, `ALTO_EN_PANTALLA` 102); el retrato del diálogo no cambia. (3) El juego se puede instalar en el teléfono como app en pantalla completa: `manifest.webmanifest` (pantalla completa, horizontal), favicon, ícono de iOS y de Android en `assets/imagenes/icono/` (provisional: caneca verde de Angela sobre fondo verde oscuro). `index.html` usa toda la altura real de la pantalla.
 **Por qué:** los jugadores no sabían cuándo ni por dónde salir; los personajes se veían pequeños en el teléfono; y no había ícono para ponerlo en la pantalla de inicio.
 **Ojo:** el ícono es provisional hasta tener el logo de Angela (D-027). No hay modo sin conexión (service worker) a propósito, para que cada versión nueva se vea al abrir. Los bordes laterales en teléfonos alargados siguen: dependen de la proporción de la pantalla (16:9 del juego).
+
+## D-044 · 2026-12-04 · Aceptada · Los residuos del piso brillan y se cuentan
+**Decisión:** (1) Cada residuo que está en el piso tiene un borde amarillo con su misma forma que parpadea y suelta un destello, quieto en el suelo; al recogerlo se apagan y, si se clasifica mal, vuelven con él. Los de misión brillan al aparecer. (2) El HUD muestra «Por recoger: N».
+**Por qué:** los residuos se veían muy simples y se confundían con el escenario; el jugador no sabía qué se podía levantar ni cuántos faltaban.
+**Ojo:** el brillo no indica la caneca correcta (eso sigue siendo la pista), para no regalar la respuesta.
+
+## D-045 · 2026-12-04 · Aceptada · Aceptar una misión da más tiempo
+**Decisión:** al aceptar la misión se suman segundos al reloj del nivel, unos 10 por cada residuo extra: Don Ramiro +30 s, profesora +30 s, líder del barrio +40 s. El nivel 1 no cambia porque no tiene límite de tiempo. El diálogo avisa cuánto tiempo se gana antes de aceptar. Reemplaza la parte «con el mismo tiempo del nivel» de D-012 y del GDD.
+**Por qué:** quien terminaba de recoger y luego aceptaba la misión perdía por tiempo.
+
+## D-046 · 2026-12-04 · Aceptada · El globo de la abuela no tapa la flecha de salida
+**Decisión:** en la casa, el globo final de la abuela sale a su izquierda y ya no se quita a los 6 s. La señal de salida sigue siendo solo el letrero «SALIDA» con su flecha (D-043).
+**Por qué:** el globo tapaba por completo el letrero y no se veía por dónde salir.
+
+## D-047 · 2026-12-04 · Aceptada · La misión se anuncia y muestra lo que se gana
+**Decisión:** (1) El globo del personaje dice que tiene una misión y cuál es el premio. (2) Sobre el «!» hay un letrero «MISIÓN» hasta que se acepta. (3) Al acercarse sale «E: ver misión» (en el teléfono, «Recoger: ver misión»). (4) El HUD muestra «Misión disponible: nombre». (5) La oferta lista lo que se gana: una estrella más, el premio y el cambio en el barrio que mejora el final. Los premios y el equilibrio no cambian.
+**Por qué:** «habla conmigo» no dejaba claro que había una misión, y la estrella y el efecto en el final no se le contaban al jugador, así que no había razones visibles para aceptarla.
+**Pendiente:** el equipo debe decidir si la vida de Don Ramiro se cambia por otra cosa cuando el jugador ya tiene 3 vidas.
+
+## D-048 · 2026-12-05 · Aceptada · Se deposita en la caneca más cercana y, en medio de dos, en ninguna
+**Decisión:** al depositar se usa la caneca más cercana a Claudio (dentro de los 80 px de D-022). Si otra está casi a la misma distancia (menos de 25 px de diferencia), no se deposita: sale «Estás entre dos canecas. Acércate más a una.» y el residuo sigue en la mano. Es un aviso, no un error (como en D-018): no quita vidas ni puntos.
+**Por qué:** las canecas están a 90 px y en medio se alcanzaban dos; el juego usaba la primera de la lista (la blanca), así que el residuo caía en una caneca que el jugador no había escogido.

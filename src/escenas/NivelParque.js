@@ -37,7 +37,10 @@ export default class NivelParque extends NivelBase {
     this.agregarObstaculo(19, 610, 60, 85);
     this.agregarObstaculo(1198, 610, 62, 85);
 
-    this.puerta = new Puerta(this, X_SALIDA, 720, { reja: true, ancho: ANCHO_SALIDA });
+    this.puerta = new Puerta(this, X_SALIDA, 720, {
+      reja: true,
+      ancho: ANCHO_SALIDA,
+    });
     this.obstaculos.push(this.puerta.bloqueo);
 
     // El estanque en la plazoleta: sucio al empezar y limpio si se cumple la misión de Don Ramiro.
@@ -55,12 +58,25 @@ export default class NivelParque extends NivelBase {
   }
 
   posicionesResiduos() {
-    return [[120, 310], [440, 250], [600, 250], [780, 400], [1000, 420], [1100, 380], [360, 520], [560, 540]];
+    return [
+      [120, 310],
+      [440, 250],
+      [600, 250],
+      [780, 400],
+      [1000, 420],
+      [1100, 380],
+      [360, 520],
+      [560, 540],
+    ];
   }
 
   // Alrededor del estanque.
   posicionesMision() {
-    return [[540, 300], [742, 282], [700, 420]];
+    return [
+      [540, 300],
+      [742, 282],
+      [700, 420],
+    ];
   }
 
   posicionInicial() {
@@ -73,7 +89,11 @@ export default class NivelParque extends NivelBase {
   }
 
   alEmpezar() {
-    this.personaje.decir(`¡Ayuda! Los vecinos dejaron basura. Habla conmigo con ${this.tecla('la tecla E', 'el botón Recoger')}.`);
-    this.time.delayedCall(6000, () => { if (!this.mision.aceptada) this.personaje.decir(null); });
+    this.personaje.decir(this.invitacionMision());
+    this.time.delayedCall(6000, () => {
+      if (!this.mision.aceptada) {
+        this.personaje.decir(null);
+      }
+    });
   }
 }

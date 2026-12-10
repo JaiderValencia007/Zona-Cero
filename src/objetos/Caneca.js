@@ -19,8 +19,15 @@ export default class Caneca extends Phaser.GameObjects.Container {
     this.imagen = escena.add.image(0, 0, this.clave).setOrigin(0.5, 1);
     this.add(this.imagen);
     this.add(escena.add.text(0, 16, ETIQUETA_TIPO[tipo], {
-      fontFamily: 'Trebuchet MS, Arial, sans-serif', fontSize: '22px', fontStyle: 'bold',
-      color: '#ffffff', backgroundColor: '#1b2433', padding: { x: 6, y: 1 },
+      fontFamily: 'Trebuchet MS, Arial, sans-serif',
+      fontSize: '22px',
+      fontStyle: 'bold',
+      color: '#ffffff',
+      backgroundColor: '#1b2433',
+      padding: {
+        x: 6,
+        y: 1,
+      },
     }).setOrigin(0.5));
     this.setDepth(y);
     escena.add.existing(this);
@@ -40,7 +47,13 @@ export default class Caneca extends Phaser.GameObjects.Container {
       this.parpadeo = null;
     }
     if (activo) {
-      this.parpadeo = this.scene.tweens.add({ targets: this.resalte, alpha: 0.25, duration: 350, yoyo: true, repeat: -1 });
+      this.parpadeo = this.scene.tweens.add({
+        targets: this.resalte,
+        alpha: 0.25,
+        duration: 350,
+        yoyo: true,
+        repeat: -1,
+      });
     }
   }
 }

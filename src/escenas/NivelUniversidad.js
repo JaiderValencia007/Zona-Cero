@@ -10,7 +10,16 @@ const PARED_ARRIBA = 165;
 const X_SALIDA = 640;
 const ANCHO_SALIDA = 150;
 // Centro de cada mesa del fondo (las 4 de la izquierda y las 4 de la derecha).
-const MESAS = [[132, 199], [270, 199], [132, 322], [270, 322], [1012, 199], [1150, 199], [1012, 322], [1150, 322]];
+const MESAS = [
+  [132, 199],
+  [270, 199],
+  [132, 322],
+  [270, 322],
+  [1012, 199],
+  [1150, 199],
+  [1012, 322],
+  [1150, 322],
+];
 // Basura que ensucia las mesas hasta que se cumple la misión (son sprites de residuos de Angela).
 const BASURA_DE_MESA = ['residuo-pizzagrasa', 'residuo-comida', 'residuo-vaso', 'residuo-papelgrasa'];
 
@@ -32,7 +41,11 @@ export default class NivelUniversidad extends NivelBase {
     this.agregarObstaculo(1200, 300, 72, 67);
 
     // Los pilares de la salida los dibuja la reja (este fondo no los trae).
-    this.puerta = new Puerta(this, X_SALIDA, 720, { reja: true, ancho: ANCHO_SALIDA, pilares: true });
+    this.puerta = new Puerta(this, X_SALIDA, 720, {
+      reja: true,
+      ancho: ANCHO_SALIDA,
+      pilares: true,
+    });
     this.obstaculos.push(this.puerta.bloqueo);
     this.agregarObstaculo(519, 610, 44, 110);
     this.agregarObstaculo(715, 610, 44, 110);
@@ -64,13 +77,29 @@ export default class NivelUniversidad extends NivelBase {
   }
 
   posicionesResiduos() {
-    return [[300, 420], [420, 300], [540, 230], [740, 250], [880, 300], [330, 560],
-      [520, 470], [800, 560], [1040, 500], [1180, 520], [130, 470], [430, 620]];
+    return [
+      [300, 420],
+      [420, 300],
+      [540, 230],
+      [740, 250],
+      [880, 300],
+      [330, 560],
+      [520, 470],
+      [800, 560],
+      [1040, 500],
+      [1180, 520],
+      [130, 470],
+      [430, 620],
+    ];
   }
 
   // Junto a las mesas.
   posicionesMision() {
-    return [[150, 420], [270, 420], [1150, 425]];
+    return [
+      [150, 420],
+      [270, 420],
+      [1150, 425],
+    ];
   }
 
   posicionInicial() {
@@ -79,12 +108,25 @@ export default class NivelUniversidad extends NivelBase {
 
   // Al cumplir la misión las mesas quedan limpias: la basura se desvanece.
   alCumplirMision() {
-    this.tweens.add({ targets: this.basura, alpha: 0, duration: 600, onComplete: () => this.basura.forEach((b) => b.destroy()) });
+    this.tweens.add({
+      targets: this.basura,
+      alpha: 0,
+      duration: 600,
+      onComplete: () => {
+        this.basura.forEach((b) => {
+          b.destroy();
+        });
+      },
+    });
     this.personaje.decir(this.datosMision.cumplida);
   }
 
   alEmpezar() {
-    this.personaje.decir(`Hola, soy la profesora. ¿Hablamos? ${this.tecla('Pulsa E', 'Toca Recoger')} cerca de mí.`);
-    this.time.delayedCall(6000, () => { if (!this.mision.aceptada) this.personaje.decir(null); });
+    this.personaje.decir(this.invitacionMision());
+    this.time.delayedCall(6000, () => {
+      if (!this.mision.aceptada) {
+        this.personaje.decir(null);
+      }
+    });
   }
 }

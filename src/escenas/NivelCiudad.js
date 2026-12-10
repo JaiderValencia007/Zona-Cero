@@ -32,7 +32,10 @@ export default class NivelCiudad extends NivelBase {
     this.agregarObstaculo(521, 628, 49, 92);
     this.agregarObstaculo(708, 628, 50, 92);
 
-    this.puerta = new Puerta(this, X_SALIDA, 720, { reja: true, ancho: ANCHO_SALIDA });
+    this.puerta = new Puerta(this, X_SALIDA, 720, {
+      reja: true,
+      ancho: ANCHO_SALIDA,
+    });
     this.obstaculos.push(this.puerta.bloqueo);
 
     // Los puestos de la plaza: los dos de la izquierda empiezan sucios y quedan limpios con la misión de la líder.
@@ -56,15 +59,34 @@ export default class NivelCiudad extends NivelBase {
 
   // Los 4 primeros son los peligrosos (pila, medicamentos, celular y bombillo), como en el catálogo.
   posicionesResiduos() {
-    return [[560, 230], [700, 230], [230, 420], [1050, 420],
-      [330, 430], [470, 450], [600, 420], [700, 430],
-      [820, 370], [930, 380], [390, 470], [560, 520],
-      [880, 500], [700, 540], [1000, 520], [250, 500]];
+    return [
+      [560, 230],
+      [700, 230],
+      [230, 420],
+      [1050, 420],
+      [330, 430],
+      [470, 450],
+      [600, 420],
+      [700, 430],
+      [820, 370],
+      [930, 380],
+      [390, 470],
+      [560, 520],
+      [880, 500],
+      [700, 540],
+      [1000, 520],
+      [250, 500],
+    ];
   }
 
   // En los puestos sucios de la plaza.
   posicionesMision() {
-    return [[210, 350], [290, 350], [370, 350], [450, 350]];
+    return [
+      [210, 350],
+      [290, 350],
+      [370, 350],
+      [450, 350],
+    ];
   }
 
   posicionInicial() {
@@ -78,7 +100,11 @@ export default class NivelCiudad extends NivelBase {
   }
 
   alEmpezar() {
-    this.personaje.decir(`¡Vecinos, todos a la jornada! Habla conmigo con ${this.tecla('la tecla E', 'el botón Recoger')}.`);
-    this.time.delayedCall(6000, () => { if (!this.mision.aceptada) this.personaje.decir(null); });
+    this.personaje.decir(this.invitacionMision());
+    this.time.delayedCall(6000, () => {
+      if (!this.mision.aceptada) {
+        this.personaje.decir(null);
+      }
+    });
   }
 }

@@ -16,7 +16,10 @@ export default class MenuPausa extends Phaser.Scene {
     this.add.rectangle(640, 360, 1280, 720, 0x12261e, 0.6);
     new Panel(this, 640, 366, 480, 560);
     this.add.text(640, 150, 'Pausa', {
-      fontFamily: 'Trebuchet MS, Arial, sans-serif', fontSize: '44px', fontStyle: 'bold', color: '#3b2412',
+      fontFamily: 'Trebuchet MS, Arial, sans-serif',
+      fontSize: '44px',
+      fontStyle: 'bold',
+      color: '#3b2412',
     }).setOrigin(0.5);
 
     const opciones = [
@@ -29,7 +32,10 @@ export default class MenuPausa extends Phaser.Scene {
     const botones = [];
     for (let i = 0; i < opciones.length; i++) {
       const [texto, color, accion] = opciones[i];
-      botones.push(new Boton(this, 640, 232 + i * 74, texto, accion, { color, ancho: 340 }));
+      botones.push(new Boton(this, 640, 232 + i * 74, texto, accion, {
+        color,
+        ancho: 340,
+      }));
     }
     new GrupoBotones(this, botones);
     this.input.keyboard?.on('keydown-P', () => this.continuar());
@@ -43,7 +49,9 @@ export default class MenuPausa extends Phaser.Scene {
   // La guía se dibuja encima; mientras tanto este menú se queda quieto para que no reciba los toques.
   abrirGuia() {
     this.scene.pause();
-    this.scene.launch('GuiaCanecas', { superpuesta: true });
+    this.scene.launch('GuiaCanecas', {
+      superpuesta: true,
+    });
     this.scene.bringToTop('GuiaCanecas');
   }
 

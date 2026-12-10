@@ -27,7 +27,10 @@ export default class NivelCasa extends NivelBase {
     this.agregarObstaculo(1092, 440, 92, 88);   // televisor
     this.agregarObstaculo(1212, 520, 50, 42);   // matera de abajo
 
-    this.puerta = new Puerta(this, X_PUERTA, 172, { abierta: 'puerta-casa-abierta', ancho: 90 });
+    this.puerta = new Puerta(this, X_PUERTA, 172, {
+      abierta: 'puerta-casa-abierta',
+      ancho: 90,
+    });
     this.obstaculos.push(this.puerta.bloqueo);
 
     this.personaje = new Personaje(this, 560, 400, 'abuela', 'Abuela');
@@ -40,12 +43,20 @@ export default class NivelCasa extends NivelBase {
   }
 
   posicionesResiduos() {
-    return [[350, 330], [790, 300], [740, 480], [1000, 610]];
+    return [
+      [350, 330],
+      [790, 300],
+      [740, 480],
+      [1000, 610],
+    ];
   }
 
   // La cocina: dos residuos más.
   posicionesMision() {
-    return [[250, 340], [420, 540]];
+    return [
+      [250, 340],
+      [420, 540],
+    ];
   }
 
   posicionInicial() {
@@ -57,20 +68,26 @@ export default class NivelCasa extends NivelBase {
     this.personaje.decir(`Mijo, esto no va todo junto. Acércate a un residuo y ${this.tecla('pulsa E', 'toca Recoger')} para recogerlo.`);
 
     this.events.on('recogido', () => {
-      if (this.mision.aceptada) return;
+      if (this.mision.aceptada) {
+        return;
+      }
       this.personaje.decir(`Blanca: limpio y seco. Negra: sucio o no aprovechable. Llévalo a su caneca y ${this.tecla('pulsa ESPACIO', 'toca Depositar')}.`);
     });
     this.events.on('depositado', (correcto) => {
-      if (this.puerta.abierta || this.mision.aceptada) return;
+      if (this.puerta.abierta || this.mision.aceptada) {
+        return;
+      }
       const faltan = this.objetivoDelNivel - this.aciertos;
       this.personaje.decir(correcto
-        ? `¡Muy bien, mijo! Te faltan ${faltan}. Si quieres ayudarme más, habla conmigo con ${this.tecla('E', 'Recoger')}.`
+        ? `¡Muy bien, mijo! Te faltan ${faltan}. ${this.invitacionMision()}`
         : 'Casi. Lee por qué y vuelve a intentarlo: aquí equivocarse no quita vidas.');
     });
     this.events.on('puertaAbierta', () => {
-      if (this.mision.aceptada && !this.mision.cumplida) return;
-      this.personaje.decir('¡Aprendiste a separar! Sal por la puerta: Don Ramiro necesita ayuda en el parque.');
-      // El globo queda justo debajo de la puerta: se quita a los 6 s para que se vea la flecha de salida.
+      if (this.mision.aceptada && !this.mision.cumplida) {
+        return;
+      }
+      // El globo sale a la izquierda porque a la derecha está la puerta con la flecha de salida.
+      this.personaje.decir('¡Aprendiste a separar! Sal por la puerta: Don Ramiro necesita ayuda en el parque.', true);
       this.time.delayedCall(6000, () => this.personaje.decir(null));
     });
   }

@@ -5,7 +5,10 @@ import Panel from '../objetos/Panel.js';
 import { Partida } from '../datos/Partida.js';
 
 const MAXIMO_CARACTERES = 12;
-const ESTILO_TEXTO = { fontFamily: 'Trebuchet MS, Arial, sans-serif', fontStyle: 'bold' };
+const ESTILO_TEXTO = {
+  fontFamily: 'Trebuchet MS, Arial, sans-serif',
+  fontStyle: 'bold',
+};
 const ESTILO_CAMPO = [
   'width: 440px', 'padding: 10px 14px', 'font: bold 30px Trebuchet MS, Arial, sans-serif',
   'text-align: center', 'color: #1b2433', 'background: #fffbe9', 'border: 4px solid #1b2433',
@@ -22,19 +25,45 @@ export default class NombreJugador extends Phaser.Scene {
     this.add.rectangle(640, 360, 1280, 720, 0x12261e, 0.45);
     new Panel(this, 640, 360, 660, 460);
 
-    this.add.text(640, 200, '¿Cómo te llamas?', { ...ESTILO_TEXTO, fontSize: '44px', color: '#3b2412' }).setOrigin(0.5);
-    this.add.text(640, 248, `Escribe tu nombre (máximo ${MAXIMO_CARACTERES} caracteres)`, { ...ESTILO_TEXTO, fontSize: '22px', color: '#5a3a1e' }).setOrigin(0.5);
+    this.add.text(640, 200, '¿Cómo te llamas?', {
+      ...ESTILO_TEXTO,
+      fontSize: '44px',
+      color: '#3b2412',
+    }).setOrigin(0.5);
+    this.add.text(640, 248, `Escribe tu nombre (máximo ${MAXIMO_CARACTERES} caracteres)`, {
+      ...ESTILO_TEXTO,
+      fontSize: '22px',
+      color: '#5a3a1e',
+    }).setOrigin(0.5);
 
     this.crearCampo();
-    this.contador = this.add.text(640, 368, '', { ...ESTILO_TEXTO, fontSize: '22px', color: '#5a3a1e' }).setOrigin(0.5);
+    this.contador = this.add.text(640, 368, '', {
+      ...ESTILO_TEXTO,
+      fontSize: '22px',
+      color: '#5a3a1e',
+    }).setOrigin(0.5);
     this.mensajeError = this.add.text(640, 412, '', {
-      ...ESTILO_TEXTO, fontSize: '22px', color: '#c8323a', align: 'center', wordWrap: { width: 560 },
+      ...ESTILO_TEXTO,
+      fontSize: '22px',
+      color: '#c8323a',
+      align: 'center',
+      wordWrap: {
+        width: 560,
+      },
     }).setOrigin(0.5);
     this.actualizarContador();
 
-    const volver = new Boton(this, 500, 500, 'Volver', () => this.scene.start('MenuPrincipal'), { color: 'rojo', ancho: 240 });
-    const continuar = new Boton(this, 780, 500, 'Continuar', () => this.confirmar(), { color: 'verde', ancho: 240 });
-    new GrupoBotones(this, [volver, continuar], { inicial: 1 });
+    const volver = new Boton(this, 500, 500, 'Volver', () => this.scene.start('MenuPrincipal'), {
+      color: 'rojo',
+      ancho: 240,
+    });
+    const continuar = new Boton(this, 780, 500, 'Continuar', () => this.confirmar(), {
+      color: 'verde',
+      ancho: 240,
+    });
+    new GrupoBotones(this, [volver, continuar], {
+      inicial: 1,
+    });
   }
 
   // Campo de texto HTML encima del lienzo: en el teléfono abre el teclado del sistema.
@@ -49,7 +78,9 @@ export default class NombreJugador extends Phaser.Scene {
     // Lo que se escribe en el campo no debe llegar a los atajos del juego (flechas, ENTER de los botones).
     entrada.addEventListener('keydown', (evento) => {
       evento.stopPropagation();
-      if (evento.key === 'Enter') this.confirmar();
+      if (evento.key === 'Enter') {
+        this.confirmar();
+      }
     });
     entrada.addEventListener('keyup', (evento) => evento.stopPropagation());
     entrada.addEventListener('input', () => this.actualizarContador());

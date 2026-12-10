@@ -11,6 +11,8 @@ const SECUENCIA_REPOSO = [1, 2, 3, 2, 1, 2, 3, 2, 1, 2, 3, 2, 5, 1, 2, 3, 2, 1, 
 const MS_POR_TIC = 120;               // el reposo cambia de cuadro cada 2 tics
 
 const ANCHO_GLOBO = 320;
+const SEPARACION_GLOBO = 34;          // del centro del personaje al borde del globo
+const SEPARACION_CON_LETRERO = 62;    // más lejos cuando está el letrero «MISIÓN», para no taparlo
 const FUENTE = 'Trebuchet MS, Arial, sans-serif';
 
 export default class Personaje extends Phaser.GameObjects.Image {
@@ -28,16 +30,63 @@ export default class Personaje extends Phaser.GameObjects.Image {
     this.sombra = escena.add.ellipse(x, y - 3, 40, 14, 0x000000, 0.28).setDepth(y - 1);
     const alto = this.displayHeight;
     escena.add.text(x, y - alto - 16, nombre, {
-      fontFamily: FUENTE, fontSize: '22px', fontStyle: 'bold',
-      color: '#ffffff', backgroundColor: '#1b2433', padding: { x: 8, y: 2 },
+      fontFamily: FUENTE,
+      fontSize: '22px',
+      fontStyle: 'bold',
+      color: '#ffffff',
+      backgroundColor: '#1b2433',
+      padding: {
+        x: 8,
+        y: 2,
+      },
     }).setOrigin(0.5).setDepth(y + 1);
     this.globo = escena.add.container(x + 34, y - alto - 8).setDepth(9000);
 
     this.marca = escena.add.text(x, y - alto - 52, '!', {
-      fontFamily: FUENTE, fontSize: '40px', fontStyle: 'bold', color: '#ffd23f', stroke: '#1b2433', strokeThickness: 7,
+      fontFamily: FUENTE,
+      fontSize: '40px',
+      fontStyle: 'bold',
+      color: '#ffd23f',
+      stroke: '#1b2433',
+      strokeThickness: 7,
     }).setOrigin(0.5).setDepth(y + 2).setVisible(false);
-    escena.tweens.add({ targets: this.marca, y: this.marca.y - 8, duration: 450, yoyo: true, repeat: -1 });
-    escena.time.addEvent({ delay: MS_POR_TIC, loop: true, callback: () => this.animar() });
+    this.letrero = escena.add.text(x, y - alto - 90, 'MISIÓN', {
+      fontFamily: FUENTE,
+      fontSize: '22px',
+      fontStyle: 'bold',
+      color: '#1b2433',
+      backgroundColor: '#ffd23f',
+      padding: {
+        x: 8,
+        y: 2,
+      },
+    }).setOrigin(0.5).setDepth(y + 2).setVisible(false);
+    // El letrero y el «!» rebotan juntos.
+    escena.tweens.add({
+      targets: [this.marca, this.letrero],
+      y: '-=8',
+      duration: 450,
+      yoyo: true,
+      repeat: -1,
+    });
+
+    // Aviso de la tecla o botón para ver la misión; sale a los pies cuando Claudio está cerca.
+    this.aviso = escena.add.text(x, y + 18, '', {
+      fontFamily: FUENTE,
+      fontSize: '22px',
+      fontStyle: 'bold',
+      color: '#ffffff',
+      backgroundColor: '#2e8b3a',
+      padding: {
+        x: 10,
+        y: 4,
+      },
+    }).setOrigin(0.5).setDepth(9001).setVisible(false);
+    escena.time.addEvent({
+      delay: MS_POR_TIC,
+      loop: true,
+      callback: () => this.animar(),
+    });
   }
 
   // Pasa al siguiente cuadro de la secuencia de reposo. Los cuadros de hablar solo se usan en el diálogo (Dialogo.js).
@@ -46,25 +95,53 @@ export default class Personaje extends Phaser.GameObjects.Image {
     this.setTexture(`${this.base}-idle-${SECUENCIA_REPOSO[Math.floor(this.tic / 2) % SECUENCIA_REPOSO.length]}`);
   }
 
-  // El «!» amarillo avisa que este personaje tiene una misión disponible.
+  // El «!» amarillo y el letrero «MISIÓN» avisan que este personaje tiene una misión disponible.
   mostrarMarca(visible) {
     this.marca.setVisible(visible);
+    this.letrero.setVisible(visible);
   }
 
-  // Muestra un globo de diálogo a la derecha de la cabeza (null lo esconde).
-  decir(texto) {
+  // Muestra un aviso corto a los pies del personaje (null lo esconde).
+  mostrarAviso(texto) {
+    if (!texto) {
+      this.aviso.setVisible(false);
+      return;
+    }
+    this.aviso.setText(texto).setVisible(true);
+  }
+
+  // Muestra un globo de diálogo junto a la cabeza (null lo esconde).
+  // Sale a la derecha; con aLaIzquierda = true sale al otro lado, para no tapar lo que haya a la derecha.
+  decir(texto, aLaIzquierda = false) {
     this.globo.removeAll(true);
-    if (!texto) return;
+    if (!texto) {
+      return;
+    }
     const escrito = this.scene.add.text(14, 10, texto, {
-      fontFamily: FUENTE, fontSize: '22px', color: '#1b2433', wordWrap: { width: ANCHO_GLOBO - 28 },
+      fontFamily: FUENTE,
+      fontSize: '22px',
+      color: '#1b2433',
+      wordWrap: {
+        width: ANCHO_GLOBO - 28,
+      },
     });
     const alto = escrito.height + 20;
     const fondo = this.scene.add.graphics();
     DibujoPixel.caja(fondo, 0, 0, ANCHO_GLOBO, alto, CONTORNO);
     DibujoPixel.caja(fondo, 4, 4, ANCHO_GLOBO - 8, alto - 8, 0xffffff);
     fondo.fillStyle(CONTORNO);
-    fondo.fillRect(18, alto - 4, 12, 10);   // colita del globo hacia el personaje
+    const xColita = aLaIzquierda ? ANCHO_GLOBO - 30 : 18;
+    fondo.fillRect(xColita, alto - 4, 12, 10);   // colita del globo hacia el personaje
     this.globo.add([fondo, escrito]);
+    let separacion = SEPARACION_GLOBO;
+    if (this.marca.visible) {
+      separacion = SEPARACION_CON_LETRERO;
+    }
+    if (aLaIzquierda) {
+      this.globo.x = this.x - separacion - ANCHO_GLOBO;
+    } else {
+      this.globo.x = this.x + separacion;
+    }
     this.globo.y = this.y - this.displayHeight - alto - 32; // el globo queda encima del nombre
   }
 }

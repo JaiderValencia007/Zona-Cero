@@ -15,7 +15,11 @@ const MS_POR_CUADRO = 30;        // cuánto dura cada cuadro de la caminata (20 
 const ALTO_EN_PANTALLA = 102;    // alto de Claudio en pantalla
 const ALTO_DEL_DIBUJO = 170;     // alto de los dibujos de Claudio (igual en cada dirección)
 // Cuántos cuadros de caminata hay por dirección (a la izquierda se refleja el de la derecha).
-export const CUADROS = { frente: 20, espalda: 20, lado: 20 };
+export const CUADROS = {
+  frente: 20,
+  espalda: 20,
+  lado: 20,
+};
 
 export default class Claudio extends Phaser.Physics.Arcade.Sprite {
   constructor(escena, x, y) {
@@ -47,19 +51,32 @@ export default class Claudio extends Phaser.Physics.Arcade.Sprite {
   mover() {
     let dx = 0;
     let dy = 0;
-    if (Controles.leer('izquierda')) dx -= 1;
-    if (Controles.leer('derecha')) dx += 1;
-    if (Controles.leer('arriba')) dy -= 1;
-    if (Controles.leer('abajo')) dy += 1;
+    if (Controles.leer('izquierda')) {
+      dx -= 1;
+    }
+    if (Controles.leer('derecha')) {
+      dx += 1;
+    }
+    if (Controles.leer('arriba')) {
+      dy -= 1;
+    }
+    if (Controles.leer('abajo')) {
+      dy += 1;
+    }
 
     // En diagonal se divide por el largo para no ir más rápido que en línea recta.
     const largo = Math.hypot(dx, dy) || 1;
     this.setVelocity((dx / largo) * VELOCIDAD, (dy / largo) * VELOCIDAD);
 
-    if (dx > 0) this.vista = 'der';
-    else if (dx < 0) this.vista = 'izq';
-    else if (dy < 0) this.vista = 'espalda';
-    else if (dy > 0) this.vista = 'frente';
+    if (dx > 0) {
+      this.vista = 'der';
+    } else if (dx < 0) {
+      this.vista = 'izq';
+    } else if (dy < 0) {
+      this.vista = 'espalda';
+    } else if (dy > 0) {
+      this.vista = 'frente';
+    }
 
     this.animar(dx !== 0 || dy !== 0);
   }
@@ -75,9 +92,13 @@ export default class Claudio extends Phaser.Physics.Arcade.Sprite {
     if (moviendo) {
       estirar = 1;
       const paso = Math.floor(t / MS_POR_CUADRO);
-      if (this.vista === 'frente') clave = `claudio-paso-${paso % CUADROS.frente + 1}`;
-      else if (this.vista === 'espalda') clave = `claudio-espalda-paso-${paso % CUADROS.espalda + 1}`;
-      else clave = `claudio-lado-${paso % CUADROS.lado + 1}`;
+      if (this.vista === 'frente') {
+        clave = `claudio-paso-${paso % CUADROS.frente + 1}`;
+      } else if (this.vista === 'espalda') {
+        clave = `claudio-espalda-paso-${paso % CUADROS.espalda + 1}`;
+      } else {
+        clave = `claudio-lado-${paso % CUADROS.lado + 1}`;
+      }
     }
 
     this.visual.setTexture(clave);

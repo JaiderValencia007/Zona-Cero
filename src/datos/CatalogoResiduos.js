@@ -11,7 +11,13 @@ const PELIGROSO = 'Es un residuo peligroso: va al punto posconsumo, no a una can
 
 // Atajo para escribir cada residuo en una sola línea.
 function residuo(nombre, tipo, explicacion, icono, esDeMision = false) {
-  return { nombre, tipo, explicacion, icono, esDeMision };
+  return {
+    nombre,
+    tipo,
+    explicacion,
+    icono,
+    esDeMision,
+  };
 }
 
 export const RESIDUOS_NIVEL_1 = [

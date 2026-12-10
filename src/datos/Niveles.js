@@ -19,8 +19,14 @@ export const NIVELES = [
       titulo: 'Aprende a separar en casa',
       texto: 'En casa todo va a una sola bolsa y así lo que se podía aprovechar se ensucia. Separa desde el origen.',
       ejemplos: [
-        { tipo: BLANCA, texto: 'Limpio y seco: botellas, papel y latas.' },
-        { tipo: NEGRA, texto: 'Sucio o no aprovechable: servilletas usadas y empaques de mecato.' },
+        {
+          tipo: BLANCA,
+          texto: 'Limpio y seco: botellas, papel y latas.',
+        },
+        {
+          tipo: NEGRA,
+          texto: 'Sucio o no aprovechable: servilletas usadas y empaques de mecato.',
+        },
       ],
     },
     mision: {
@@ -32,7 +38,16 @@ export const NIVELES = [
       recordatorio: 'Te faltan residuos de la cocina. ¡Tú puedes!',
       cumplida: '¡Qué cocina tan ordenada! Toma una pista para el parque.',
       fallida: 'La abuela dice que puedes volver a practicar.',
-      recompensa: { puntos: 20, pista: 1, vida: 0, segundos: 0, texto: '+20 puntos y 1 pista' },
+      recompensa: {
+        puntos: 20,
+        pista: 1,
+        vida: 0,
+        segundos: 0,
+        texto: '+20 puntos y 1 pista',
+      },
+      segundosAlAceptar: 0,
+      premioCorto: '1 pista',   // lo que dice el globo del personaje
+      cambioEnElBarrio: 'La cocina queda ordenada y mejora tu final',
     },
   },
   {
@@ -50,21 +65,39 @@ export const NIVELES = [
       titulo: 'Lo orgánico va en la verde',
       texto: 'Los restos de comida y de jardín se convierten en abono. Si se mezclan con lo demás, ya no se aprovechan.',
       ejemplos: [
-        { tipo: VERDE, texto: 'Cáscaras, restos de comida y hojas secas.' },
-        { tipo: BLANCA, texto: 'Botellas, latas y cartón limpios y secos.' },
-        { tipo: NEGRA, texto: 'Servilletas usadas y empaques de mecato.' },
+        {
+          tipo: VERDE,
+          texto: 'Cáscaras, restos de comida y hojas secas.',
+        },
+        {
+          tipo: BLANCA,
+          texto: 'Botellas, latas y cartón limpios y secos.',
+        },
+        {
+          tipo: NEGRA,
+          texto: 'Servilletas usadas y empaques de mecato.',
+        },
       ],
     },
     mision: {
       personaje: 'Don Ramiro',
       titulo: 'Limpiar el estanque',
       saludo: 'Si se mezcla, ya no se aprovecha. Los restos de comida van a la verde.',
-      oferta: 'Los vecinos ensuciaron el estanque. ¿Me ayudas a limpiarlo antes de que anochezca? Es con el mismo tiempo del nivel.',
+      oferta: 'Los vecinos ensuciaron el estanque. ¿Me ayudas a limpiarlo antes de que anochezca?',
       aceptada: '¡Gracias! Los residuos están alrededor del estanque.',
       recordatorio: 'Aún quedan residuos en el estanque. ¡Ánimo!',
       cumplida: '¡El estanque quedó limpio! Toma, recuperas una vida.',
       fallida: 'El estanque sigue sucio: lo mezclado ya no se aprovecha.',
-      recompensa: { puntos: 30, pista: 0, vida: 1, segundos: 0, texto: '+30 puntos y recuperas 1 vida' },
+      recompensa: {
+        puntos: 30,
+        pista: 0,
+        vida: 1,
+        segundos: 0,
+        texto: '+30 puntos y recuperas 1 vida',
+      },
+      segundosAlAceptar: 30,
+      premioCorto: '1 vida',   // lo que dice el globo del personaje
+      cambioEnElBarrio: 'El estanque queda limpio y mejora tu final',
     },
   },
   {
@@ -82,21 +115,39 @@ export const NIVELES = [
       titulo: 'Limpio y seco, o sucio',
       texto: 'Un residuo aprovechable deja de serlo si está sucio: el cartón con grasa va a la negra.',
       ejemplos: [
-        { tipo: BLANCA, texto: 'Caja de pizza limpia, hojas de cuaderno y vidrio limpio.' },
-        { tipo: NEGRA, texto: 'Caja de pizza con grasa, papel con grasa e icopor con comida.' },
-        { tipo: VERDE, texto: 'Cáscaras, restos de almuerzo y bolsitas de té.' },
+        {
+          tipo: BLANCA,
+          texto: 'Caja de pizza limpia, hojas de cuaderno y vidrio limpio.',
+        },
+        {
+          tipo: NEGRA,
+          texto: 'Caja de pizza con grasa, papel con grasa e icopor con comida.',
+        },
+        {
+          tipo: VERDE,
+          texto: 'Cáscaras, restos de almuerzo y bolsitas de té.',
+        },
       ],
     },
     mision: {
       personaje: 'Profesora',
       titulo: 'Ordenar la cafetería',
       saludo: 'Cartón con grasa va a la negra: lo sucio contamina lo limpio.',
-      oferta: 'La cafetería está revuelta. ¿Ordenamos las mesas? Es con el mismo tiempo del nivel.',
+      oferta: 'La cafetería está revuelta. ¿Ordenamos las mesas?',
       aceptada: '¡Gracias! Los residuos están en las mesas.',
       recordatorio: 'Aún quedan residuos en las mesas de la cafetería.',
       cumplida: '¡Gracias! Te regalo 15 segundos extra para el último nivel.',
       fallida: 'La cafetería sigue revuelta: la grasa ensucia el material limpio.',
-      recompensa: { puntos: 40, pista: 0, vida: 0, segundos: 15, texto: '+40 puntos y 15 segundos extra en el nivel 4' },
+      recompensa: {
+        puntos: 40,
+        pista: 0,
+        vida: 0,
+        segundos: 15,
+        texto: '+40 puntos y 15 segundos extra en el nivel 4',
+      },
+      segundosAlAceptar: 30,
+      premioCorto: '15 s extra en el nivel 4',   // lo que dice el globo del personaje
+      cambioEnElBarrio: 'La cafetería queda ordenada y mejora tu final',
     },
   },
   {
@@ -114,21 +165,39 @@ export const NIVELES = [
       titulo: 'Hay residuos que no van en ninguna caneca',
       texto: 'Pilas, medicamentos, aparatos dañados y bombillos son peligrosos. Llévalos al punto posconsumo: en una caneca contaminan y te quitan una vida.',
       ejemplos: [
-        { tipo: POSCONSUMO, texto: 'Pilas, medicamentos vencidos, celulares dañados y bombillos.' },
-        { tipo: BLANCA, texto: 'Botellas, latas, periódico y cartón limpios.' },
-        { tipo: VERDE, texto: 'Cáscaras, restos de fruta y hojas de lechuga.' },
+        {
+          tipo: POSCONSUMO,
+          texto: 'Pilas, medicamentos vencidos, celulares dañados y bombillos.',
+        },
+        {
+          tipo: BLANCA,
+          texto: 'Botellas, latas, periódico y cartón limpios.',
+        },
+        {
+          tipo: VERDE,
+          texto: 'Cáscaras, restos de fruta y hojas de lechuga.',
+        },
       ],
     },
     mision: {
       personaje: 'Líder del barrio',
       titulo: 'Limpiar la plaza de mercado',
       saludo: '¡Vecinos, todos a la jornada! Pilas, aparatos y medicamentos van al punto posconsumo.',
-      oferta: 'Falta limpiar la plaza de mercado. ¿Nos ayudas? Es con el mismo tiempo del nivel.',
+      oferta: 'Falta limpiar la plaza de mercado. ¿Nos ayudas?',
       aceptada: '¡Gracias! Los residuos están en los puestos de la plaza.',
       recordatorio: 'Aún quedan residuos en la plaza de mercado.',
       cumplida: '¡La plaza quedó limpia! Los vecinos te lo agradecen.',
       fallida: 'La plaza quedó sucia: queda como tarea pendiente.',
-      recompensa: { puntos: 50, pista: 0, vida: 0, segundos: 0, texto: '+50 puntos y el agradecimiento de los vecinos' },
+      recompensa: {
+        puntos: 50,
+        pista: 0,
+        vida: 0,
+        segundos: 0,
+        texto: '+50 puntos y el agradecimiento de los vecinos',
+      },
+      segundosAlAceptar: 40,
+      premioCorto: '+50 puntos',   // lo que dice el globo del personaje
+      cambioEnElBarrio: 'La plaza queda limpia y mejora tu final',
     },
   },
 ];

@@ -31,8 +31,10 @@ export default class Panel extends Phaser.GameObjects.Graphics {
     const p = PIXEL;
     const lado = 4 * p;
     const posiciones = [
-      [izq, arriba], [izq + ancho - lado, arriba],
-      [izq, arriba + alto - lado], [izq + ancho - lado, arriba + alto - lado],
+      [izq, arriba],
+      [izq + ancho - lado, arriba],
+      [izq, arriba + alto - lado],
+      [izq + ancho - lado, arriba + alto - lado],
     ];
     for (const [ex, ey] of posiciones) {
       this.fillStyle(MADERA_OSCURA);

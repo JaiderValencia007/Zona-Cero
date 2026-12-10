@@ -22,7 +22,9 @@ export default class MarcadorNivel extends Phaser.GameObjects.Container {
     this.crearContenido(escena, nivel, estrellas);
 
     this.setSize(TAMANO, TAMANO);
-    this.setInteractive({ useHandCursor: true });
+    this.setInteractive({
+      useHandCursor: true,
+    });
     this.dibujar(false);
     escena.add.existing(this);
   }
@@ -30,7 +32,12 @@ export default class MarcadorNivel extends Phaser.GameObjects.Container {
   crearContenido(escena, nivel, estrellas) {
     if (this.desbloqueado) {
       this.add(escena.add.text(0, -2, String(nivel.numero), {
-        fontFamily: FUENTE, fontSize: '34px', fontStyle: 'bold', color: '#ffffff', stroke: '#1b2433', strokeThickness: 6,
+        fontFamily: FUENTE,
+        fontSize: '34px',
+        fontStyle: 'bold',
+        color: '#ffffff',
+        stroke: '#1b2433',
+        strokeThickness: 6,
       }).setOrigin(0.5));
       this.crearEstrellas(escena, estrellas);
     } else {
@@ -38,8 +45,15 @@ export default class MarcadorNivel extends Phaser.GameObjects.Container {
     }
 
     const etiqueta = escena.add.text(0, -TAMANO / 2 - 22, nivel.nombre, {
-      fontFamily: FUENTE, fontSize: '22px', fontStyle: 'bold', color: '#ffffff',
-      backgroundColor: '#1b2433', padding: { x: 10, y: 3 },
+      fontFamily: FUENTE,
+      fontSize: '22px',
+      fontStyle: 'bold',
+      color: '#ffffff',
+      backgroundColor: '#1b2433',
+      padding: {
+        x: 10,
+        y: 3,
+      },
     }).setOrigin(0.5);
     this.add(etiqueta);
   }
@@ -48,8 +62,11 @@ export default class MarcadorNivel extends Phaser.GameObjects.Container {
   crearEstrellas(escena, estrellas) {
     for (let i = 0; i < 3; i++) {
       this.add(escena.add.text((i - 1) * 24, TAMANO / 2 + 16, '★', {
-        fontFamily: FUENTE, fontSize: '24px', color: i < estrellas ? '#ffd23f' : '#9aa0aa',
-        stroke: '#1b2433', strokeThickness: 5,
+        fontFamily: FUENTE,
+        fontSize: '24px',
+        color: i < estrellas ? '#ffd23f' : '#9aa0aa',
+        stroke: '#1b2433',
+        strokeThickness: 5,
       }).setOrigin(0.5));
     }
   }
@@ -82,7 +99,13 @@ export default class MarcadorNivel extends Phaser.GameObjects.Container {
       this.y = this.yBase;
     }
     if (seleccionado) {
-      this.salto = this.scene.tweens.add({ targets: this, y: this.yBase - 6, duration: 400, yoyo: true, repeat: -1 });
+      this.salto = this.scene.tweens.add({
+        targets: this,
+        y: this.yBase - 6,
+        duration: 400,
+        yoyo: true,
+        repeat: -1,
+      });
     }
     return this;
   }

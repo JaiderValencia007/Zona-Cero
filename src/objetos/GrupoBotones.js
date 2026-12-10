@@ -4,7 +4,11 @@ export default class GrupoBotones {
   // opciones.inicial: índice elegido al empezar.
   // opciones.alSeleccionar(indice): se llama cada vez que cambia la selección.
   // opciones.seleccionarAlPasar: si pasar el mouse por encima elige el botón (true por defecto).
-  constructor(escena, botones, { inicial = 0, alSeleccionar = null, seleccionarAlPasar = true } = {}) {
+  constructor(escena, botones, {
+    inicial = 0,
+    alSeleccionar = null,
+    seleccionarAlPasar = true,
+  } = {}) {
     this.botones = botones;
     this.indice = inicial;
     this.alSeleccionar = alSeleccionar;
@@ -37,6 +41,8 @@ export default class GrupoBotones {
     for (let i = 0; i < this.botones.length; i++) {
       this.botones[i].setSeleccionado(i === indice);
     }
-    if (this.alSeleccionar) this.alSeleccionar(indice);
+    if (this.alSeleccionar) {
+      this.alSeleccionar(indice);
+    }
   }
 }

@@ -7,7 +7,11 @@ export function porcentajeDeAciertos(aciertos, errores) {
 
 export function nivelDeAprendizaje(aciertos, errores) {
   const porcentaje = porcentajeDeAciertos(aciertos, errores);
-  if (porcentaje >= 85) return 'Guardián';
-  if (porcentaje >= 60) return 'Separador';
+  if (porcentaje >= 85) {
+    return 'Guardián';
+  }
+  if (porcentaje >= 60) {
+    return 'Separador';
+  }
   return 'Aprendiz';
 }

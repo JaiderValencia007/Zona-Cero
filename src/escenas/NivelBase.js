@@ -17,11 +17,20 @@ import { TipoResiduo, DESTINO_TIPO } from '../datos/TipoResiduo.js';
 
 const DISTANCIA_RECOGER = 40;   // del diseño: distancia(Claudio, residuo) < 40
 const DISTANCIA_CANECA = 80;    // las canecas son más grandes que un residuo
+const MARGEN_DUDA = 25;         // si dos canecas difieren menos que esto, no se sabe cuál quiso usar (D-048)
 const DISTANCIA_HABLAR = 100;
 const VIDAS_INICIALES = 3;
 const PUNTOS_ACIERTO = 10;
 const PUNTOS_ERROR = 5;
-const TECLAS = { arriba: 'UP', abajo: 'DOWN', izquierda: 'LEFT', derecha: 'RIGHT', recoger: 'E', depositar: 'SPACE', pausar: 'P' };
+const TECLAS = {
+  arriba: 'UP',
+  abajo: 'DOWN',
+  izquierda: 'LEFT',
+  derecha: 'RIGHT',
+  recoger: 'E',
+  depositar: 'SPACE',
+  pausar: 'P',
+};
 
 export default class NivelBase extends Phaser.Scene {
   constructor(clave, numero) {
@@ -39,15 +48,21 @@ export default class NivelBase extends Phaser.Scene {
     this.claudio = new Claudio(this, x, y);
     this.physics.add.collider(this.claudio, this.obstaculos);
     this.physics.add.overlap(this.claudio, this.puerta.salida, () => {
-      if (this.puerta.abierta) this.terminarNivel();
+      if (this.puerta.abierta) {
+        this.terminarNivel();
+      }
     });
 
     this.mensaje = new Mensaje(this);
     this.teclas = this.input.keyboard.addKeys(TECLAS);
     this.iniciarTiempo();
-    if (this.personaje && this.datosMision) this.personaje.mostrarMarca(true);
+    if (this.personaje && this.datosMision) {
+      this.personaje.mostrarMarca(true);
+    }
 
-    this.scene.launch('Hud', { nivel: this.scene.key });
+    this.scene.launch('Hud', {
+      nivel: this.scene.key,
+    });
     this.scene.launch('ControlesTactiles');
     this.events.once('shutdown', () => {
       this.scene.stop('Hud');
@@ -78,7 +93,10 @@ export default class NivelBase extends Phaser.Scene {
     this.residuoEnMano = null;
     this.canecaResaltada = null;
     this.pistaDisponible = Partida.pistas > 0;
-    this.mision = { aceptada: false, cumplida: false };
+    this.mision = {
+      aceptada: false,
+      cumplida: false,
+    };
     this.personaje = null;
     this.terminado = false;
     Controles.reiniciar();
@@ -87,9 +105,17 @@ export default class NivelBase extends Phaser.Scene {
   // --- Lo que define cada nivel hijo ---
   crearEscenario() {}
   crearCanecas() {}
-  posicionesResiduos() { return []; }   // [x, y] de cada residuo normal, en el orden del catálogo
-  posicionesMision() { return []; }     // [x, y] de cada residuo de misión
-  posicionInicial() { return [640, 600]; }
+  // [x, y] de cada residuo normal, en el orden del catálogo
+  posicionesResiduos() {
+    return [];
+  }
+  // [x, y] de cada residuo de misión
+  posicionesMision() {
+    return [];
+  }
+  posicionInicial() {
+    return [640, 600];
+  }
   alEmpezar() {}
   alAceptarMision() {}
   alCumplirMision() {}
@@ -173,12 +199,45 @@ export default class NivelBase extends Phaser.Scene {
 
   // --- Ciclo del juego: Phaser llama update() unas 60 veces por segundo ---
   update() {
-    if (!this.claudio || this.terminado) return;
+    if (!this.claudio || this.terminado) {
+      return;
+    }
     this.leerTeclado();
     this.claudio.mover();
-    if (Controles.sePresiono('recoger')) this.recoger();
-    if (Controles.sePresiono('depositar')) this.depositar();
-    if (Controles.sePresiono('pausar')) this.pausar();
+    if (Controles.sePresiono('recoger')) {
+      this.recoger();
+    }
+    if (Controles.sePresiono('depositar')) {
+      this.depositar();
+    }
+    if (Controles.sePresiono('pausar')) {
+      this.pausar();
+    }
+    this.actualizarAvisoMision();
+  }
+
+  // «E: ver misión» aparece solo si pulsar la tecla de verdad abre la conversación:
+  // Claudio cerca del personaje y sin un residuo a su alcance (la misma tecla recoge).
+  actualizarAvisoMision() {
+    if (!this.personaje) {
+      return;
+    }
+    const hayMision = !this.mision.aceptada;
+    if (hayMision && this.estaCercaDelPersonaje() && this.buscarResiduoCercano() === null) {
+      this.personaje.mostrarAviso(this.tecla('E: ver misión', 'Recoger: ver misión'));
+    } else {
+      this.personaje.mostrarAviso(null);
+    }
+  }
+
+  estaCercaDelPersonaje() {
+    const distancia = Phaser.Math.Distance.Between(this.claudio.x, this.claudio.y, this.personaje.x, this.personaje.y);
+    return distancia <= DISTANCIA_HABLAR;
+  }
+
+  // Frase del globo que invita a la misión y dice el premio antes de hablar.
+  invitacionMision() {
+    return `¡Tengo una misión para ti! Premio: ${this.datosMision.premioCorto}. Acércate y ${this.tecla('pulsa E', 'toca Recoger')}.`;
   }
 
   // El teclado solo cambia Controles; la lógica no sabe si la orden vino del teclado o de la pantalla.
@@ -212,7 +271,9 @@ export default class NivelBase extends Phaser.Scene {
   buscarResiduoCercano() {
     for (let i = 0; i < this.residuosDelNivel.length; i++) {
       const residuo = this.residuosDelNivel[i];
-      if (!residuo.enPiso) continue;
+      if (!residuo.enPiso) {
+        continue;
+      }
       if (Phaser.Math.Distance.Between(this.claudio.x, this.claudio.y, residuo.x, residuo.y) < DISTANCIA_RECOGER) {
         return residuo;
       }
@@ -220,19 +281,42 @@ export default class NivelBase extends Phaser.Scene {
     return null;
   }
 
+  // La caneca más cercana a Claudio, sin importar su orden en el arreglo; null si todas están lejos.
   buscarCanecaCercana() {
+    let cercana = null;
+    let menorDistancia = DISTANCIA_CANECA;
     for (let i = 0; i < this.canecasDelNivel.length; i++) {
       const caneca = this.canecasDelNivel[i];
-      if (Phaser.Math.Distance.Between(this.claudio.x, this.claudio.y, caneca.x, caneca.y) < DISTANCIA_CANECA) {
-        return caneca;
+      const distancia = this.distanciaACaneca(caneca);
+      if (distancia < menorDistancia) {
+        cercana = caneca;
+        menorDistancia = distancia;
       }
     }
-    return null;
+    return cercana;
+  }
+
+  // Hay duda si otra caneca está casi a la misma distancia que la más cercana (Claudio en medio de dos).
+  estaEntreDosCanecas(cercana) {
+    const menorDistancia = this.distanciaACaneca(cercana);
+    for (let i = 0; i < this.canecasDelNivel.length; i++) {
+      const caneca = this.canecasDelNivel[i];
+      if (caneca !== cercana && this.distanciaACaneca(caneca) - menorDistancia < MARGEN_DUDA) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  distanciaACaneca(caneca) {
+    return Phaser.Math.Distance.Between(this.claudio.x, this.claudio.y, caneca.x, caneca.y);
   }
 
   // La pista (que da la misión de la abuela) resalta una vez la caneca correcta del primer residuo que se recoja.
   usarPista(residuo) {
-    if (!this.pistaDisponible) return;
+    if (!this.pistaDisponible) {
+      return;
+    }
     this.pistaDisponible = false;
     Partida.pistas--;
     for (let i = 0; i < this.canecasDelNivel.length; i++) {
@@ -255,12 +339,19 @@ export default class NivelBase extends Phaser.Scene {
       this.mensaje.mostrar('Acércate a una caneca para depositar.', 'aviso');
       return;
     }
+    if (this.estaEntreDosCanecas(caneca)) {
+      this.mensaje.mostrar('Estás entre dos canecas. Acércate más a una.', 'aviso');
+      return;
+    }
 
     const residuo = this.residuoEnMano;
     const correcto = residuo.tipo === caneca.tipo;
     caneca.abrir();
-    if (correcto) this.registrarAcierto(residuo);
-    else this.registrarError(residuo, caneca);
+    if (correcto) {
+      this.registrarAcierto(residuo);
+    } else {
+      this.registrarError(residuo, caneca);
+    }
 
     if (this.canecaResaltada) {
       this.canecaResaltada.resaltar(false);
@@ -272,8 +363,11 @@ export default class NivelBase extends Phaser.Scene {
     this.actualizarHud();
     this.events.emit('depositado', correcto);
 
-    if (this.vidas === 0) this.perder('Te quedaste sin vidas.');
-    else if (this.objetivoCumplido() && !this.puerta.abierta) this.abrirPuerta();
+    if (this.vidas === 0) {
+      this.perder('Te quedaste sin vidas.');
+    } else if (this.objetivoCumplido() && !this.puerta.abierta) {
+      this.abrirPuerta();
+    }
   }
 
   registrarAcierto(residuo) {
@@ -283,7 +377,9 @@ export default class NivelBase extends Phaser.Scene {
       this.aciertosMision++;
     } else {
       this.aciertos++;
-      if (residuo.tipo === TipoResiduo.POSCONSUMO) this.peligrosos++;
+      if (residuo.tipo === TipoResiduo.POSCONSUMO) {
+        this.peligrosos++;
+      }
     }
     Sonido.tocar('acierto');
     this.mensaje.mostrar(`¡Correcto! +${PUNTOS_ACIERTO}. ${residuo.explicacion}`, 'correcto');
@@ -291,7 +387,11 @@ export default class NivelBase extends Phaser.Scene {
 
   registrarError(residuo, caneca) {
     this.errores++;
-    this.listaErrores.push({ nombre: residuo.nombre, tipo: residuo.tipo, explicacion: residuo.explicacion });
+    this.listaErrores.push({
+      nombre: residuo.nombre,
+      tipo: residuo.tipo,
+      explicacion: residuo.explicacion,
+    });
     if (this.nivel > 1) {
       this.vidas--;
       this.puntos = Math.max(0, this.puntos - PUNTOS_ERROR);
@@ -302,6 +402,17 @@ export default class NivelBase extends Phaser.Scene {
       : `Iba en ${DESTINO_TIPO[residuo.tipo]}: ${residuo.explicacion}`, 'error');
     Sonido.tocar('error');
     residuo.devolverAlPiso();
+  }
+
+  // Cuántos residuos siguen en el piso (se muestra en el Hud).
+  contarPorRecoger() {
+    let cantidad = 0;
+    for (let i = 0; i < this.residuosDelNivel.length; i++) {
+      if (this.residuosDelNivel[i].enPiso) {
+        cantidad++;
+      }
+    }
+    return cantidad;
   }
 
   // La puerta se abre con los aciertos del objetivo y, en el nivel 4, con todos los peligrosos en posconsumo.
@@ -319,35 +430,61 @@ export default class NivelBase extends Phaser.Scene {
   // --- Personajes y misión ---
   // Habla con el personaje si Claudio está cerca (la misma tecla que recoge).
   hablar() {
-    if (!this.personaje) return;
-    const distancia = Phaser.Math.Distance.Between(this.claudio.x, this.claudio.y, this.personaje.x, this.personaje.y);
-    if (distancia > DISTANCIA_HABLAR) return;
+    if (!this.personaje) {
+      return;
+    }
+    if (!this.estaCercaDelPersonaje()) {
+      return;
+    }
     this.claudio.quieto();
     this.scene.pause();
-    this.scene.launch('Dialogo', { nivel: this.scene.key });
+    this.scene.launch('Dialogo', {
+      nivel: this.scene.key,
+    });
   }
 
   aceptarMision() {
-    if (this.mision.aceptada) return;
+    if (this.mision.aceptada) {
+      return;
+    }
     this.mision.aceptada = true;
-    for (let i = 0; i < this.residuosMision.length; i++) this.residuosMision[i].aparecer();
+    for (let i = 0; i < this.residuosMision.length; i++) {
+      this.residuosMision[i].aparecer();
+    }
     if (this.personaje) {
       this.personaje.mostrarMarca(false);
       this.personaje.decir(null);
+      this.personaje.mostrarAviso(null);
     }
+    this.darTiempoDeMision();
     Sonido.tocar('misionAceptada');
     this.alAceptarMision();
     this.actualizarHud();
   }
 
+  // Al aceptar la misión se suma tiempo, para alcanzar a recoger los residuos extra (D-045).
+  // En el tutorial no hay límite de tiempo, así que no se suma nada.
+  darTiempoDeMision() {
+    if (this.segundosRestantes === null) {
+      return;
+    }
+    this.segundosRestantes += this.datosMision.segundosAlAceptar;
+  }
+
   // La misión se cumple cuando todos sus residuos están bien clasificados.
   comprobarMision() {
-    if (!this.mision.aceptada || this.mision.cumplida) return;
-    if (this.aciertosMision < this.residuosMision.length) return;
+    if (!this.mision.aceptada || this.mision.cumplida) {
+      return;
+    }
+    if (this.aciertosMision < this.residuosMision.length) {
+      return;
+    }
     this.mision.cumplida = true;
     const premio = this.datosMision.recompensa;
     this.puntos += premio.puntos;
-    if (premio.vida > 0 && this.vidas !== null) this.vidas = Math.min(VIDAS_INICIALES, this.vidas + premio.vida);
+    if (premio.vida > 0 && this.vidas !== null) {
+      this.vidas = Math.min(VIDAS_INICIALES, this.vidas + premio.vida);
+    }
     // Las pistas y los segundos extra se ganan una sola vez, aunque se repita el nivel.
     if (!Partida.misionesCumplidas[this.nivel - 1]) {
       Partida.pistas += premio.pista;
@@ -358,14 +495,18 @@ export default class NivelBase extends Phaser.Scene {
   }
 
   iniciarTiempo() {
-    if (this.segundosRestantes === null) return;
+    if (this.segundosRestantes === null) {
+      return;
+    }
     this.time.addEvent({
       delay: 1000,
       loop: true,
       callback: () => {
         this.segundosRestantes--;
         this.actualizarHud();
-        if (this.segundosRestantes <= 0) this.perder('Se acabó el tiempo.');
+        if (this.segundosRestantes <= 0) {
+          this.perder('Se acabó el tiempo.');
+        }
       },
     });
   }
@@ -374,48 +515,80 @@ export default class NivelBase extends Phaser.Scene {
   pausar() {
     this.claudio.quieto();
     this.scene.pause();
-    this.scene.launch('MenuPausa', { nivel: this.scene.key });
+    this.scene.launch('MenuPausa', {
+      nivel: this.scene.key,
+    });
   }
 
   // Estrellas: 1 por pasar el nivel, 1 por cometer máximo 2 errores y 1 por cumplir la misión.
   terminarNivel() {
-    if (this.terminado) return;
+    if (this.terminado) {
+      return;
+    }
     this.terminado = true;
     this.claudio.quieto();
 
     let estrellas = 1;
-    if (this.errores <= 2) estrellas++;
-    if (this.mision.cumplida) estrellas++;
+    if (this.errores <= 2) {
+      estrellas++;
+    }
+    if (this.mision.cumplida) {
+      estrellas++;
+    }
 
     Partida.registrarNivel(this.nivel - 1, {
-      puntos: this.puntos, aciertos: this.aciertos + this.aciertosMision, errores: this.errores,
-      estrellas, mision: this.mision.cumplida,
+      puntos: this.puntos,
+      aciertos: this.aciertos + this.aciertosMision,
+      errores: this.errores,
+      estrellas,
+      mision: this.mision.cumplida,
     });
     Partida.listaErrores = this.listaErrores;
 
     const resumen = {
-      nivel: this.nivel, puntos: this.puntos, aciertos: this.aciertos + this.aciertosMision, errores: this.errores,
-      vidas: this.vidas, estrellas, listaErrores: this.listaErrores, mision: this.mision.cumplida,
+      nivel: this.nivel,
+      puntos: this.puntos,
+      aciertos: this.aciertos + this.aciertosMision,
+      errores: this.errores,
+      vidas: this.vidas,
+      estrellas,
+      listaErrores: this.listaErrores,
+      mision: this.mision.cumplida,
     };
     Sonido.tocar(this.nivel === NIVELES.length ? 'victoria' : 'puerta');
     this.scene.start(this.nivel === NIVELES.length ? 'Victoria' : 'FinNivel', resumen);
   }
 
   perder(motivo) {
-    if (this.terminado) return;
+    if (this.terminado) {
+      return;
+    }
     this.terminado = true;
     Partida.listaErrores = this.listaErrores;
     Sonido.tocar('derrota');
-    this.scene.start('Derrota', { nivel: this.nivel, motivo, listaErrores: this.listaErrores });
+    this.scene.start('Derrota', {
+      nivel: this.nivel,
+      motivo,
+      listaErrores: this.listaErrores,
+    });
   }
 
   // Datos que muestra el Hud; se envían cada vez que algo cambia.
   estadoHud() {
-    const extras = [];
-    if (this.datosNivel.peligrosos > 0) extras.push(`Peligrosos: ${this.peligrosos} / ${this.datosNivel.peligrosos}`);
-    if (this.mision.cumplida) extras.push('Misión cumplida');
-    else if (this.mision.aceptada) extras.push(`Misión: ${this.aciertosMision} / ${this.residuosMision.length}`);
-    if (Partida.pistas > 0 || this.canecaResaltada) extras.push(`Pistas: ${Partida.pistas}`);
+    const extras = [`Por recoger: ${this.contarPorRecoger()}`];
+    if (this.datosNivel.peligrosos > 0) {
+      extras.push(`Peligrosos: ${this.peligrosos} / ${this.datosNivel.peligrosos}`);
+    }
+    if (this.mision.cumplida) {
+      extras.push('Misión cumplida');
+    } else if (this.mision.aceptada) {
+      extras.push(`Misión: ${this.aciertosMision} / ${this.residuosMision.length}`);
+    } else if (this.personaje) {
+      extras.push(`Misión disponible: ${this.datosMision.personaje}`);
+    }
+    if (Partida.pistas > 0 || this.canecaResaltada) {
+      extras.push(`Pistas: ${Partida.pistas}`);
+    }
     return {
       titulo: `Nivel ${this.nivel} · ${this.datosNivel.nombre}`,
       puntos: this.puntos,

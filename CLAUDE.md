@@ -56,7 +56,7 @@ Claudio vive en un barrio de Cali, ve la basura acumulada y descubre que no sabe
 | Profesora | 3 | Grupo ambiental; limpio frente a sucio (cartón con grasa a la negra). Anuncia los residuos que no van en caneca | "Cartón con grasa va a la negra." |
 | Líder del barrio | 4 | Organiza la jornada final; punto posconsumo (pilas, aparatos, medicamentos) | "¡Vecinos, todos a la jornada!" |
 
-Los personajes con misión llevan un **"!" amarillo** sobre la cabeza y etiqueta con su nombre. Para el aspecto de los sprites manda la skill `zonacero-arte` (catálogo), no los colores de los mocks.
+Los personajes con misión llevan un **"!" amarillo** sobre la cabeza, un letrero **«MISIÓN»** y etiqueta con su nombre; al acercarse sale «E: ver misión» (D-047). Para el aspecto de los sprites manda la skill `zonacero-arte` (catálogo), no los colores de los mocks.
 
 ## 5. Niveles
 | Nivel | Enfoque | Canecas | Residuos | Tiempo | Puerta se abre con |
@@ -92,7 +92,7 @@ Antes de cada nivel hay una **instrucción educativa** de lo nuevo. Los niveles 
 - Victoria: superar el nivel 4. Hay 4 finales según las decisiones del jugador (D-028, propuesta): se suman las misiones cumplidas (0-4) y el nivel de aprendizaje (Aprendiz 0, Separador 1, Guardián 2). 6 = «Guardián de ZonaCero», 4-5 = «Un barrio que cambió», 2-3 = «Un buen comienzo», 0-1 = «Aún queda mucho por hacer». Página 1: el final y una consecuencia por misión (cumplida o no); página 2: puntos, aciertos, errores, estrellas y misiones. Nivel de aprendizaje: **Aprendiz** (<60 %), **Separador** (60-84 %), **Guardián** (≥85 %). La derrota es el final negativo.
 
 ## 8. Misiones opcionales (D-012, propuesta)
-No cumplirlas no quita vidas ni puntos ni impide ganar; agregan residuos extra con el mismo tiempo.
+No cumplirlas no quita vidas ni puntos ni impide ganar; agregan residuos extra. Al aceptarla se suma tiempo al nivel (D-045): Don Ramiro +30 s, Profesora +30 s, Líder +40 s (el nivel 1 no tiene tiempo).
 | Personaje | Misión | Si cumple |
 |---|---|---|
 | Abuela | Ordenar la cocina (+2 residuos) | +20 pts y 1 pista |
@@ -132,7 +132,8 @@ buscarResiduoCercano: para cada r en residuosDelNivel: si distancia(Claudio, r) 
 **Depositar (ESPACIO):**
 ```
 si residuoEnMano es nulo: avisar y terminar
-caneca ← buscarCanecaCercana(); si es nula: avisar y terminar
+caneca ← buscarCanecaCercana() (la más cercana a menos de 80 px); si es nula: avisar y terminar
+si estaEntreDosCanecas(caneca) (otra difiere menos de 25 px): avisar y terminar (D-048)
 si residuoEnMano.tipo = caneca.tipo: puntos+10, aciertos+1, "¡Correcto! "+explicación
 si no: errores+1; si nivel>1: vidas−1, puntos←máx(0, puntos−5)
        "Iba en la "+tipo+": "+explicación; devolverAlPiso(residuoEnMano)

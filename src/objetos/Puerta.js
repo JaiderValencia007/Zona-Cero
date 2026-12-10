@@ -13,7 +13,12 @@ const LADRILLO_OSCURO = 0x8a3c26;
 export default class Puerta extends Phaser.GameObjects.Image {
   // opciones: abierta (clave de la imagen de la puerta abierta), ancho del hueco, reja (true = dibujar la reja),
   // pilares (true = dibujar también los pilares de ladrillo).
-  constructor(escena, x, y, { abierta = null, ancho = 90, reja = false, pilares = false } = {}) {
+  constructor(escena, x, y, {
+    abierta = null,
+    ancho = 90,
+    reja = false,
+    pilares = false,
+  } = {}) {
     super(escena, x, y, abierta || '__DEFAULT');
     this.abierta = false;
     this.ancho = ancho;
@@ -44,7 +49,9 @@ export default class Puerta extends Phaser.GameObjects.Image {
         DibujoPixel.caja(g, lado, y - 110, 44, 110, CONTORNO);
         DibujoPixel.caja(g, lado + PIXEL, y - 106, 44 - 2 * PIXEL, 102, LADRILLO);
         g.fillStyle(LADRILLO_OSCURO);
-        for (let fila = 0; fila < 6; fila++) g.fillRect(lado + PIXEL, y - 100 + fila * 17, 44 - 2 * PIXEL, 3);
+        for (let fila = 0; fila < 6; fila++) {
+          g.fillRect(lado + PIXEL, y - 100 + fila * 17, 44 - 2 * PIXEL, 3);
+        }
         DibujoPixel.caja(g, lado - 4, y - 122, 52, 14, 0xd9c9a8);
       }
     }
@@ -53,9 +60,13 @@ export default class Puerta extends Phaser.GameObjects.Image {
     g.fillRect(izq, y - alto - 4, ancho, 10);
     g.fillRect(izq, y - 14, ancho, 10);
     g.fillStyle(HIERRO);
-    for (let bx = izq + 8; bx < izq + ancho - 6; bx += 24) g.fillRect(bx, y - alto, 9, alto - 4);
+    for (let bx = izq + 8; bx < izq + ancho - 6; bx += 24) {
+      g.fillRect(bx, y - alto, 9, alto - 4);
+    }
     g.fillStyle(HIERRO_CLARO);
-    for (let bx = izq + 8; bx < izq + ancho - 6; bx += 24) g.fillRect(bx + 2, y - alto, 2, alto - 4);
+    for (let bx = izq + 8; bx < izq + ancho - 6; bx += 24) {
+      g.fillRect(bx + 2, y - alto, 2, alto - 4);
+    }
     this.dibujarCandado(g, x, y - alto / 2 - 2);
     return g;
   }
@@ -77,7 +88,12 @@ export default class Puerta extends Phaser.GameObjects.Image {
     this.abierta = true;
     this.bloqueo.body.enable = false;
     if (this.reja) {
-      this.scene.tweens.add({ targets: this.reja, alpha: 0, y: -30, duration: 500 });
+      this.scene.tweens.add({
+        targets: this.reja,
+        alpha: 0,
+        y: -30,
+        duration: 500,
+      });
     } else {
       this.setVisible(true);
     }
@@ -98,10 +114,21 @@ export default class Puerta extends Phaser.GameObjects.Image {
     flecha.fillTriangle(-22, 0, 22, 0, 0, 26 * sentido);
     flecha.fillRect(-9, Math.min(0, -26 * sentido), 18, 26);   // el palo de la flecha, del lado contrario a la punta
     const letrero = this.scene.add.text(0, -(50 * sentido), 'SALIDA', {
-      fontFamily: 'Trebuchet MS, Arial, sans-serif', fontSize: '26px', fontStyle: 'bold',
-      color: '#ffd23f', stroke: '#1b2433', strokeThickness: 6,
+      fontFamily: 'Trebuchet MS, Arial, sans-serif',
+      fontSize: '26px',
+      fontStyle: 'bold',
+      color: '#ffd23f',
+      stroke: '#1b2433',
+      strokeThickness: 6,
     }).setOrigin(0.5);
     this.indicador = this.scene.add.container(this.x, yFlecha, [flecha, letrero]).setDepth(8500);
-    this.scene.tweens.add({ targets: this.indicador, y: yFlecha + 12 * sentido, duration: 450, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+    this.scene.tweens.add({
+      targets: this.indicador,
+      y: yFlecha + 12 * sentido,
+      duration: 450,
+      yoyo: true,
+      repeat: -1,
+      ease: 'Sine.easeInOut',
+    });
   }
 }

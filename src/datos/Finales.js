@@ -26,7 +26,11 @@ export const CONSECUENCIAS = [
   },
 ];
 
-const PUNTOS_APRENDIZAJE = { Aprendiz: 0, Separador: 1, Guardián: 2 };
+const PUNTOS_APRENDIZAJE = {
+  Aprendiz: 0,
+  Separador: 1,
+  Guardián: 2,
+};
 
 // Los 4 finales de victoria, del mejor al más flojo. minimo = puntos necesarios (misiones + aprendizaje, de 0 a 6).
 const FINALES = [
@@ -64,10 +68,20 @@ const FINALES = [
 export function calcularFinal(misionesCumplidas, nivelDeAprendizaje) {
   let puntos = PUNTOS_APRENDIZAJE[nivelDeAprendizaje];
   for (let i = 0; i < misionesCumplidas.length; i++) {
-    if (misionesCumplidas[i]) puntos++;
+    if (misionesCumplidas[i]) {
+      puntos++;
+    }
   }
   for (let i = 0; i < FINALES.length; i++) {
-    if (puntos >= FINALES[i].minimo) return { ...FINALES[i], puntos };
+    if (puntos >= FINALES[i].minimo) {
+      return {
+        ...FINALES[i],
+        puntos,
+      };
+    }
   }
-  return { ...FINALES[FINALES.length - 1], puntos };
+  return {
+    ...FINALES[FINALES.length - 1],
+    puntos,
+  };
 }

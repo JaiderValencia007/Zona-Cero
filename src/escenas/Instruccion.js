@@ -21,19 +21,44 @@ export default class Instruccion extends Phaser.Scene {
     this.add.rectangle(640, 360, 1280, 720, 0x12261e, 0.5);
     new Panel(this, 640, 372, 1080, 620);
 
-    this.add.text(640, 100, `Nivel ${nivel.numero} · ${nivel.nombre}`, { fontFamily: FUENTE, fontSize: '26px', fontStyle: 'bold', color: '#5a3a1e' }).setOrigin(0.5);
+    this.add.text(640, 100, `Nivel ${nivel.numero} · ${nivel.nombre}`, {
+      fontFamily: FUENTE,
+      fontSize: '26px',
+      fontStyle: 'bold',
+      color: '#5a3a1e',
+    }).setOrigin(0.5);
     this.add.text(640, 148, instruccion.titulo, {
-      fontFamily: FUENTE, fontSize: '40px', fontStyle: 'bold', color: '#2e8b3a', align: 'center', wordWrap: { width: 960 },
+      fontFamily: FUENTE,
+      fontSize: '40px',
+      fontStyle: 'bold',
+      color: '#2e8b3a',
+      align: 'center',
+      wordWrap: {
+        width: 960,
+      },
     }).setOrigin(0.5);
     this.add.text(640, 232, instruccion.texto, {
-      fontFamily: FUENTE, fontSize: '26px', color: CAFE, align: 'center', wordWrap: { width: 920 },
+      fontFamily: FUENTE,
+      fontSize: '26px',
+      color: CAFE,
+      align: 'center',
+      wordWrap: {
+        width: 920,
+      },
     }).setOrigin(0.5);
 
     this.dibujarEjemplos(instruccion.ejemplos);
 
-    const mapa = new Boton(this, 480, 626, 'Mapa', () => this.scene.start('MapaNiveles'), { color: 'rojo', ancho: 240 });
-    const empezar = new Boton(this, 800, 626, 'Empezar', () => this.scene.start(nivel.escena), { ancho: 240 });
-    new GrupoBotones(this, [mapa, empezar], { inicial: 1 });
+    const mapa = new Boton(this, 480, 626, 'Mapa', () => this.scene.start('MapaNiveles'), {
+      color: 'rojo',
+      ancho: 240,
+    });
+    const empezar = new Boton(this, 800, 626, 'Empezar', () => this.scene.start(nivel.escena), {
+      ancho: 240,
+    });
+    new GrupoBotones(this, [mapa, empezar], {
+      inicial: 1,
+    });
   }
 
   // Cada ejemplo: la caneca dibujada y qué va en ella.
@@ -42,7 +67,12 @@ export default class Instruccion extends Phaser.Scene {
       const y = 330 + i * 86;
       new IconoCaneca(this, 230, y + 60, ejemplos[i].tipo, 64);
       this.add.text(300, y + 6, ejemplos[i].texto, {
-        fontFamily: FUENTE, fontSize: '26px', color: CAFE, wordWrap: { width: 640 },
+        fontFamily: FUENTE,
+        fontSize: '26px',
+        color: CAFE,
+        wordWrap: {
+          width: 640,
+        },
       });
     }
   }

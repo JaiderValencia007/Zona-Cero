@@ -4,7 +4,9 @@ const ACCIONES = ['arriba', 'abajo', 'izquierda', 'derecha', 'recoger', 'deposit
 
 function estadoVacio() {
   const estado = {};
-  for (const accion of ACCIONES) estado[accion] = false;
+  for (const accion of ACCIONES) {
+    estado[accion] = false;
+  }
   return estado;
 }
 

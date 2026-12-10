@@ -26,18 +26,38 @@ export default class Derrota extends Phaser.Scene {
     this.add.rectangle(640, 360, 1280, 720, 0x0b0f18, 0.4);
     new Panel(this, 640, 372, 880, 640);
 
-    this.add.text(640, 98, 'No lo lograste esta vez', { fontFamily: FUENTE, fontSize: '42px', fontStyle: 'bold', color: '#c8323a' }).setOrigin(0.5);
+    this.add.text(640, 98, 'No lo lograste esta vez', {
+      fontFamily: FUENTE,
+      fontSize: '42px',
+      fontStyle: 'bold',
+      color: '#c8323a',
+    }).setOrigin(0.5);
     this.add.text(640, 148, `${motivo}  ·  Nivel ${nivel} · ${NIVELES[nivel - 1].nombre}`, {
-      fontFamily: FUENTE, fontSize: '24px', fontStyle: 'bold', color: CAFE, align: 'center', wordWrap: { width: 800 },
+      fontFamily: FUENTE,
+      fontSize: '24px',
+      fontStyle: 'bold',
+      color: CAFE,
+      align: 'center',
+      wordWrap: {
+        width: 800,
+      },
     }).setOrigin(0.5);
 
     this.add.text(640, 204, listaErrores.length > 0 ? 'Estos fueron tus errores:' : 'No cometiste errores de clasificación: faltó tiempo.', {
-      fontFamily: FUENTE, fontSize: '26px', fontStyle: 'bold', color: '#285a9e',
+      fontFamily: FUENTE,
+      fontSize: '26px',
+      fontStyle: 'bold',
+      color: '#285a9e',
     }).setOrigin(0.5);
     this.mostrarErrores(listaErrores);
 
-    const reintentar = new Boton(this, 480, 626, 'Reintentar nivel', () => this.reintentar(nivel), { ancho: 300 });
-    const menu = new Boton(this, 800, 626, 'Volver al menú', () => this.scene.start('MenuPrincipal'), { color: 'rojo', ancho: 300 });
+    const reintentar = new Boton(this, 480, 626, 'Reintentar nivel', () => this.reintentar(nivel), {
+      ancho: 300,
+    });
+    const menu = new Boton(this, 800, 626, 'Volver al menú', () => this.scene.start('MenuPrincipal'), {
+      color: 'rojo',
+      ancho: 300,
+    });
     new GrupoBotones(this, [reintentar, menu]);
   }
 
@@ -47,11 +67,20 @@ export default class Derrota extends Phaser.Scene {
     for (let i = 0; i < visibles; i++) {
       const error = listaErrores[i];
       this.add.text(250, 250 + i * 100, `• ${error.nombre} iba en ${DESTINO_TIPO[error.tipo]}. ${error.explicacion}`, {
-        fontFamily: FUENTE, fontSize: '24px', color: CAFE, wordWrap: { width: 780 },
+        fontFamily: FUENTE,
+        fontSize: '24px',
+        color: CAFE,
+        wordWrap: {
+          width: 780,
+        },
       });
     }
     if (listaErrores.length > visibles) {
-      this.add.text(250, 250 + visibles * 100, `…y ${listaErrores.length - visibles} más.`, { fontFamily: FUENTE, fontSize: '24px', color: '#5a3a1e' });
+      this.add.text(250, 250 + visibles * 100, `…y ${listaErrores.length - visibles} más.`, {
+        fontFamily: FUENTE,
+        fontSize: '24px',
+        color: '#5a3a1e',
+      });
     }
   }
 

@@ -4,15 +4,35 @@ import DibujoPixel, { PIXEL, CONTORNO } from './DibujoPixel.js';
 
 // Colores tomados del kit de interfaz (referencias/interfaz-botones-marcos-iconos.jpg).
 const COLORES = {
-  verde: { base: 0x3fae3c, luz: 0x6fd65a, sombra: 0x2a7a2c },
-  azul: { base: 0x3a7bd5, luz: 0x6aa6ee, sombra: 0x285a9e },
-  amarillo: { base: 0xe8b21c, luz: 0xffd95a, sombra: 0xa87a10 },
-  rojo: { base: 0xc8323a, luz: 0xe86060, sombra: 0x8e2028 },
+  verde: {
+    base: 0x3fae3c,
+    luz: 0x6fd65a,
+    sombra: 0x2a7a2c,
+  },
+  azul: {
+    base: 0x3a7bd5,
+    luz: 0x6aa6ee,
+    sombra: 0x285a9e,
+  },
+  amarillo: {
+    base: 0xe8b21c,
+    luz: 0xffd95a,
+    sombra: 0xa87a10,
+  },
+  rojo: {
+    base: 0xc8323a,
+    luz: 0xe86060,
+    sombra: 0x8e2028,
+  },
 };
 const COLOR_SELECCION = 0xffe27a;
 
 export default class Boton extends Phaser.GameObjects.Container {
-  constructor(escena, x, y, texto, alPulsar, { color = 'verde', ancho = 340, alto = 56 } = {}) {
+  constructor(escena, x, y, texto, alPulsar, {
+    color = 'verde',
+    ancho = 340,
+    alto = 56,
+  } = {}) {
     super(escena, x, y);
     this.alPulsar = alPulsar;
     this.colores = COLORES[color];
@@ -31,7 +51,9 @@ export default class Boton extends Phaser.GameObjects.Container {
     this.add([this.fondo, this.etiqueta]);
 
     this.setSize(ancho, alto);
-    this.setInteractive({ useHandCursor: true });
+    this.setInteractive({
+      useHandCursor: true,
+    });
     this.on('pointerdown', () => this.pulsar());
     this.dibujar(false);
     escena.add.existing(this);

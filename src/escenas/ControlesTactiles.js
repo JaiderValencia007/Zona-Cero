@@ -5,7 +5,14 @@ import { Controles } from '../datos/Controles.js';
 
 const ALFA = 0.6;            // transparencia normal
 const ALFA_PULSADO = 0.9;    // mientras el dedo está encima
-const JOYSTICK = { x: 150, y: 575, ancho: 190, perilla: 84, recorrido: 52, zonaMuerta: 0.35 };
+const JOYSTICK = {
+  x: 150,
+  y: 575,
+  ancho: 190,
+  perilla: 84,
+  recorrido: 52,
+  zonaMuerta: 0.35,
+};
 
 export default class ControlesTactiles extends Phaser.Scene {
   constructor() {
@@ -13,7 +20,9 @@ export default class ControlesTactiles extends Phaser.Scene {
   }
 
   create() {
-    if (!this.sys.game.device.input.touch) return;
+    if (!this.sys.game.device.input.touch) {
+      return;
+    }
     this.crearJoystick();
     // Acciones abajo a la derecha y pausa arriba a la derecha (debajo de la barra del juego).
     this.boton(1050, 652, 104, 'recoger', 'recoger');
@@ -34,10 +43,14 @@ export default class ControlesTactiles extends Phaser.Scene {
       this.empujar(puntero);
     });
     this.input.on('pointermove', (puntero) => {
-      if (puntero.id === this.dedo) this.empujar(puntero);
+      if (puntero.id === this.dedo) {
+        this.empujar(puntero);
+      }
     });
     this.input.on('pointerup', (puntero) => {
-      if (puntero.id === this.dedo) this.soltar();
+      if (puntero.id === this.dedo) {
+        this.soltar();
+      }
     });
   }
 
