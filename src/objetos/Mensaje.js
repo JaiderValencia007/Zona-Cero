@@ -9,7 +9,8 @@ const DURACION = 3500;
 export default class Mensaje {
   constructor(escena) {
     this.escena = escena;
-    this.texto = escena.add.text(640, 108, '', {
+    // Centrado a la derecha para no quedar debajo de los datos del Hud (izquierda) ni del botón de pausa del teléfono.
+    this.texto = escena.add.text(810, 108, '', {
       fontFamily: 'Trebuchet MS, Arial, sans-serif',
       fontSize: '24px',
       fontStyle: 'bold',
@@ -20,7 +21,7 @@ export default class Mensaje {
         y: 10,
       },
       wordWrap: {
-        width: 760,
+        width: 640,
       },
     }).setOrigin(0.5, 0).setDepth(10000).setVisible(false);
     this.temporizador = null;
