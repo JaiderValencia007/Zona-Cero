@@ -556,7 +556,7 @@ export default class NivelBase extends Phaser.Scene {
       mision: this.mision.cumplida,
     };
     Sonido.tocar(this.nivel === NIVELES.length ? 'victoria' : 'puerta');
-    this.scene.start(this.nivel === NIVELES.length ? 'Victoria' : 'FinNivel', resumen);
+    this.scene.start(this.nivel === NIVELES.length ? 'RecorridoFinal' : 'FinNivel', resumen);
   }
 
   perder(motivo) {

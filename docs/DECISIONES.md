@@ -251,3 +251,11 @@ Formato: ID · fecha · estado (Propuesta / Aceptada / Reemplazada) · decisión
 ## D-048 · 2026-12-05 · Aceptada · Se deposita en la caneca más cercana y, en medio de dos, en ninguna
 **Decisión:** al depositar se usa la caneca más cercana a Claudio (dentro de los 80 px de D-022). Si otra está casi a la misma distancia (menos de 25 px de diferencia), no se deposita: sale «Estás entre dos canecas. Acércate más a una.» y el residuo sigue en la mano. Es un aviso, no un error (como en D-018): no quita vidas ni puntos.
 **Por qué:** las canecas están a 90 px y en medio se alcanzaban dos; el juego usaba la primera de la lista (la blanca), así que el residuo caía en una caneca que el jugador no había escogido.
+
+## D-049 · 2026-12-09 · Aceptada (Jaider) · Recorrido animado antes del final
+**Decisión:** al superar el nivel 4, antes de la pantalla de victoria se muestran los 4 lugares, 4,5 s cada uno. Si se cumplió la misión del lugar, se ve limpio y con brillos; si no, se ve oscurecido, con basura que cae y moscas (el estanque y los puestos usan su versión sucia). Se puede pasar de lugar tocando o con ENTER, o saltar todo con «Saltar». Los textos son los mismos de la pantalla de victoria y no cambia cómo se elige el final.
+**Por qué:** las consecuencias solo se contaban con texto sobre un amanecer; el jugador no veía el barrio sucio ni limpio (objetivo de aprendizaje 3: reconocer las consecuencias de no separar).
+
+## D-050 · 2026-12-09 · Aceptada (Jaider) · El menú principal no tiene «Salir»
+**Decisión:** se quita el botón «Salir» del menú principal. El «Salir» del menú de pausa se mantiene y lleva al menú principal.
+**Por qué:** en el navegador el juego no puede cerrar la pestaña; el botón solo mostraba un aviso y no hacía nada.

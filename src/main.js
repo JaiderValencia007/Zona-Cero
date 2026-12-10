@@ -13,6 +13,7 @@ import ControlesTactiles from './escenas/ControlesTactiles.js';
 import Dialogo from './escenas/Dialogo.js';
 import MenuPausa from './escenas/MenuPausa.js';
 import FinNivel from './escenas/FinNivel.js';
+import RecorridoFinal from './escenas/RecorridoFinal.js';
 import Victoria from './escenas/Victoria.js';
 import Derrota from './escenas/Derrota.js';
 import ComoJugar from './escenas/ComoJugar.js';
@@ -62,6 +63,7 @@ const configuracion = {
     Dialogo,
     MenuPausa,
     FinNivel,
+    RecorridoFinal,
     Victoria,
     Derrota,
     ComoJugar,

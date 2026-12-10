@@ -101,11 +101,11 @@ No cumplirlas no quita vidas ni puntos ni impide ganar; agregan residuos extra. 
 | Líder | Limpiar la plaza de mercado (+4) | +50 pts; vecinos agradecen en el final |
 
 ## 9. Menús y flujo
-- Principal: Jugar (pide nombre), Cómo jugar, Guía de canecas, Puntajes, Créditos, Salir.
+- Principal: Jugar (pide nombre), Cómo jugar, Guía de canecas, Puntajes, Créditos (sin «Salir», D-050).
 - Pausa: Continuar, Guía de canecas, Reiniciar nivel, Volver al mapa, Salir.
 - Fin de nivel: resumen, instrucción del siguiente, Siguiente nivel, Repetir.
 - Nombre: no vacío, máx. 12 caracteres; si falla: "El nombre no puede estar vacío. Usa máximo 12 caracteres."
-- Flujo: Menú → Nombre → Mapa → Instrucción → Nivel (↔ Diálogo, ↔ Pausa) → Fin de nivel → Mapa / Repetir; Nivel 4 superado → Victoria → Puntajes; sin vidas/tiempo → Derrota → Reintentar (Instrucción) o Menú.
+- Flujo: Menú → Nombre → Mapa → Instrucción → Nivel (↔ Diálogo, ↔ Pausa) → Fin de nivel → Mapa / Repetir; Nivel 4 superado → Recorrido final (D-049) → Victoria → Puntajes; sin vidas/tiempo → Derrota → Reintentar (Instrucción) o Menú.
 
 ## 10. Catálogo de residuos (propuesta; ⚠ = caso discutible por validar)
 Tipos: `BLANCA`, `NEGRA`, `VERDE`, `POSCONSUMO`. «M» = residuo de misión.
