@@ -66,6 +66,8 @@ Los personajes con misión llevan un **"!" amarillo** sobre la cabeza, un letrer
 | 3 La universidad | Limpio vs sucio | B, N, V | 12 | 2 min | 9 bien |
 | 4 La ciudad | Misión final | B, N, V + posconsumo | 16 (4 peligrosos) | 2 min | 12 bien + peligrosos a posconsumo + llegar a la salida |
 
+Los residuos salen **en lugares al azar** cada vez que se juega, dentro de las zonas permitidas de cada nivel y siempre alcanzables (`src/datos/Ubicador.js`, D-051).
+
 Antes de cada nivel hay una **instrucción educativa** de lo nuevo. Los niveles se desbloquean en orden.
 
 ## 6. Controles y mecánicas

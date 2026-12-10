@@ -7,6 +7,7 @@ import Residuo from '../objetos/Residuo.js';
 import Obstaculo from '../objetos/Obstaculo.js';
 import Mensaje from '../objetos/Mensaje.js';
 import Sonido from '../objetos/Sonido.js';
+import { sortearLugares } from '../datos/Ubicador.js';
 import { Controles } from '../datos/Controles.js';
 import { Partida } from '../datos/Partida.js';
 import { NIVELES } from '../datos/Niveles.js';
@@ -105,11 +106,18 @@ export default class NivelBase extends Phaser.Scene {
   // --- Lo que define cada nivel hijo ---
   crearEscenario() {}
   crearCanecas() {}
-  // [x, y] de cada residuo normal, en el orden del catálogo
+  // Zonas de piso despejado [x1, y1, x2, y2] donde pueden salir los residuos (D-051).
+  zonasResiduos() {
+    return [];
+  }
+  zonasMision() {
+    return [];
+  }
+  // [x, y] de reserva de cada residuo normal, por si el sorteo no encuentra espacio
   posicionesResiduos() {
     return [];
   }
-  // [x, y] de cada residuo de misión
+  // [x, y] de reserva de cada residuo de misión
   posicionesMision() {
     return [];
   }
@@ -123,8 +131,10 @@ export default class NivelBase extends Phaser.Scene {
   // Crea los residuos del catálogo del nivel; los de misión quedan escondidos hasta aceptar la misión.
   crearResiduos() {
     const catalogo = CatalogoResiduos[this.nivel];
-    const normales = this.posicionesResiduos();
-    const deMision = this.posicionesMision();
+    const cantidadMision = catalogo.filter((ficha) => ficha.esDeMision).length;
+    const sorteo = sortearLugares(this, catalogo.length - cantidadMision, cantidadMision);
+    const normales = sorteo ? sorteo.normales : this.posicionesResiduos();
+    const deMision = sorteo ? sorteo.deMision : this.posicionesMision();
     let siguienteNormal = 0;
     let siguienteMision = 0;
     for (let i = 0; i < catalogo.length; i++) {

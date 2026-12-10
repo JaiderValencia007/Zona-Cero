@@ -42,6 +42,22 @@ export default class NivelCasa extends NivelBase {
     this.agregarCaneca(TipoResiduo.NEGRA, 970, 440);
   }
 
+  // El piso de la cocina, el centro de la sala y la franja de abajo.
+  zonasResiduos() {
+    return [
+      [100, 280, 450, 390],
+      [240, 390, 450, 660],
+      [560, 290, 930, 380],
+      [600, 470, 1030, 560],
+      [250, 560, 1180, 680],
+    ];
+  }
+
+  // La cocina.
+  zonasMision() {
+    return [[100, 270, 450, 660]];
+  }
+
   posicionesResiduos() {
     return [
       [350, 330],

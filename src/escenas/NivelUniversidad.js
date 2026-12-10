@@ -76,6 +76,24 @@ export default class NivelUniversidad extends NivelBase {
     this.agregarCaneca(TipoResiduo.VERDE, 960, 440);
   }
 
+  // El pasillo entre las mesas y toda la parte de abajo de la cafetería.
+  zonasResiduos() {
+    return [
+      [370, 210, 910, 420],
+      [60, 430, 1220, 590],
+      [180, 590, 480, 670],
+      [800, 590, 1180, 670],
+    ];
+  }
+
+  // Junto a las mesas.
+  zonasMision() {
+    return [
+      [90, 405, 360, 470],
+      [920, 405, 1200, 470],
+    ];
+  }
+
   posicionesResiduos() {
     return [
       [300, 420],

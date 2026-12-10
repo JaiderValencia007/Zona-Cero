@@ -259,3 +259,7 @@ Formato: ID · fecha · estado (Propuesta / Aceptada / Reemplazada) · decisión
 ## D-050 · 2026-12-09 · Aceptada (Jaider) · El menú principal no tiene «Salir»
 **Decisión:** se quita el botón «Salir» del menú principal. El «Salir» del menú de pausa se mantiene y lleva al menú principal.
 **Por qué:** en el navegador el juego no puede cerrar la pestaña; el botón solo mostraba un aviso y no hacía nada.
+
+## D-051 · 2026-12-10 · Propuesta · Los residuos salen en lugares al azar
+**Decisión:** cada vez que empieza un nivel, los residuos se sortean dentro de zonas permitidas (rectángulos de piso despejado que define cada nivel). Un punto solo vale si Claudio puede caminar hasta él desde donde empieza, no queda sobre un obstáculo, una caneca, el personaje o la interfaz (en el teléfono, tampoco bajo el joystick ni los botones) y está a 70 px o más de otro residuo. Los de misión salen en su zona (cocina, estanque, mesas y puestos sucios). Si el sorteo no encontrara espacio, se usan las posiciones fijas de antes.
+**Por qué:** el equipo quiere que cada partida sea distinta y que no baste con memorizar dónde está cada residuo.

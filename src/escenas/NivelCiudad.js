@@ -57,6 +57,20 @@ export default class NivelCiudad extends NivelBase {
     this.agregarCaneca(TipoResiduo.POSCONSUMO, 800, 590);
   }
 
+  // La plaza, sin las jardineras de los lados ni los puestos.
+  zonasResiduos() {
+    return [
+      [180, 330, 1100, 540],
+      [460, 540, 750, 620],
+      [860, 540, 1060, 620],
+    ];
+  }
+
+  // Delante de los puestos sucios.
+  zonasMision() {
+    return [[190, 325, 560, 400]];
+  }
+
   // Los 4 primeros son los peligrosos (pila, medicamentos, celular y bombillo), como en el catálogo.
   posicionesResiduos() {
     return [

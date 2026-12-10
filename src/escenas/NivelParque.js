@@ -57,6 +57,28 @@ export default class NivelParque extends NivelBase {
     this.agregarCaneca(TipoResiduo.VERDE, 880, 540);
   }
 
+  // Los caminos de tierra, la plazoleta y el pasto sin árboles.
+  zonasResiduos() {
+    return [
+      [60, 330, 1220, 425],
+      [90, 270, 260, 330],
+      [420, 220, 860, 520],
+      [270, 450, 480, 650],
+      [800, 580, 980, 680],
+      [580, 520, 700, 600],
+    ];
+  }
+
+  // Alrededor del estanque.
+  zonasMision() {
+    return [
+      [460, 220, 840, 300],
+      [460, 300, 550, 470],
+      [730, 300, 840, 470],
+      [550, 410, 730, 470],
+    ];
+  }
+
   posicionesResiduos() {
     return [
       [120, 310],
